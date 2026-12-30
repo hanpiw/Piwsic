@@ -8,6 +8,12 @@ Pemutar YouTube Music untuk Android dengan **lirik mengambang** dan desain **Mem
 
 Semua fitur dan pengaturan Metrolist tetap ada. Login memakai akun YouTube Music langsung dari aplikasi, tanpa server tambahan.
 
+## Unduh
+
+[![Versi terbaru](https://img.shields.io/github/v/release/hanpiw/Piwsic?label=versi&color=ff6fae)](https://github.com/hanpiw/Piwsic/releases/latest)
+
+APK terbaru dan catatan versinya ada di [halaman Releases](https://github.com/hanpiw/Piwsic/releases/latest). Unduh file `.apk`, buka, lalu izinkan pemasangan dari browser atau pengelola file kamu. Butuh Android 7.0 ke atas.
+
 ## Lirik mengambang
 
 - Muncul otomatis saat musik diputar dan kamu pindah ke aplikasi lain. Hilang lagi saat kamu kembali, menjeda musik, atau mengunci layar.
