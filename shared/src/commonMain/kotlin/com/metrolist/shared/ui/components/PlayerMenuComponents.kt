@@ -46,6 +46,7 @@ import com.metrolist.shared.ui.memphis.Card
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.navigation.navigationPopupSource
+import com.metrolist.shared.ui.theme.resizeMotion
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 
 data class PlayerMenuAction(
@@ -85,7 +86,7 @@ fun PlayerMenuActionGroup(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .animateContentSize()
+                        .animateContentSize(resizeMotion())
                         .alpha(if (action.enabled) 1f else 0.6f)
                         .tvFocusHighlight(shape)
                         .navigationPopupSource(shape)

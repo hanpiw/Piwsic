@@ -82,6 +82,8 @@ import com.metrolist.shared.ui.memphis.memphisBackdrop
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.metrolist.shared.ui.navigation.PredictiveNavigationContent
 import com.metrolist.shared.ui.navigation.widthBreakpoint
+import com.metrolist.shared.ui.theme.rememberReducedMotion
+import com.metrolist.shared.ui.theme.spatialMotion
 import com.metrolist.shared.ui.tv.PointerSelectionContainer
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import org.jetbrains.compose.resources.stringResource
@@ -346,7 +348,7 @@ private fun OnboardingBottomActions(
 ) {
     val secondaryWeight by animateFloatAsState(
         targetValue = if (content.secondaryLabel == null) 0f else 1f,
-        animationSpec = tween(320),
+        animationSpec = spatialMotion(tween(320)),
         label = "Onboarding primary button width",
     )
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -393,10 +395,13 @@ private fun WelcomeBackdrop(
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val motionEnabled = !paused && lifecycleState == Lifecycle.State.RESUMED
     val motion = remember { Animatable(0f) }
-    LaunchedEffect(motionEnabled, paused) {
+    val reducedMotion = rememberReducedMotion()
+    LaunchedEffect(motionEnabled, paused, reducedMotion) {
         if (motionEnabled) {
-            motion.animateTo(0f, tween((9000 * motion.value).toInt(), easing = FastOutSlowInEasing))
-            motion.animateTo(1f, repeatable(2, tween(9000, easing = FastOutSlowInEasing), RepeatMode.Reverse))
+            if (!reducedMotion) {
+                motion.animateTo(0f, tween((9000 * motion.value).toInt(), easing = FastOutSlowInEasing))
+                motion.animateTo(1f, repeatable(2, tween(9000, easing = FastOutSlowInEasing), RepeatMode.Reverse))
+            }
             onFinished()
         }
     }

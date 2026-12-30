@@ -12,7 +12,7 @@
         android:gravity="top|left">
         <shape>
             <solid android:color="@color/widget_text_primary" />
-            <corners android:radius="5dp" />
+            <corners android:radius="0dp" />
         </shape>
     </item>
     <item

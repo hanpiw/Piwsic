@@ -92,6 +92,8 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.MemphisNavigationBar
 import com.metrolist.shared.ui.memphis.MemphisNavigationBarItem
 import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.theme.scaleMotion
+import com.metrolist.shared.ui.theme.spatialMotion
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import org.jetbrains.compose.resources.stringResource
@@ -319,8 +321,8 @@ fun <T> AdaptiveNavigationScaffold(
                     AnimatedContent(
                         targetState = selected,
                         transitionSpec = {
-                            (fadeIn() + scaleIn(initialScale = 0.8f)) togetherWith
-                                (fadeOut() + scaleOut(targetScale = 0.8f))
+                            (fadeIn() + scaleIn(animationSpec = scaleMotion(), initialScale = 0.8f)) togetherWith
+                                (fadeOut() + scaleOut(animationSpec = scaleMotion(), targetScale = 0.8f))
                         },
                         contentKey = { it },
                     ) { isSelected ->
@@ -443,9 +445,11 @@ private fun <T> DesktopWideNavigationRail(
     val animatedWidth by animateDpAsState(
         targetValue = if (showEditor) WideNavigationRailExpandedWidth else WideNavigationRailCollapsedWidth,
         animationSpec =
-            spring(
-                dampingRatio = 0.82f,
-                stiffness = 380f,
+            spatialMotion(
+                spring(
+                    dampingRatio = 0.82f,
+                    stiffness = 380f,
+                ),
             ),
         label = "sidebarWidth",
     )
@@ -509,16 +513,18 @@ private fun <T> RailItem(
                             scaleIn(
                                 initialScale = 0.8f,
                                 animationSpec =
-                                    spring(
-                                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                                        stiffness = Spring.StiffnessMediumLow,
+                                    spatialMotion(
+                                        spring(
+                                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                                            stiffness = Spring.StiffnessMediumLow,
+                                        ),
                                     ),
                             )
                     ) togetherWith (
                         fadeOut(animationSpec = tween(120)) +
                             scaleOut(
                                 targetScale = 0.85f,
-                                animationSpec = tween(120),
+                                animationSpec = spatialMotion(tween(120)),
                             )
                     )
                 },
@@ -612,12 +618,12 @@ private fun <T> ColumnScope.SlimNavigationBar(
         visible = navigationVisible,
         enter =
             expandVertically(
-                animationSpec = spring(dampingRatio = 0.9f, stiffness = 700f),
+                animationSpec = spatialMotion(spring(dampingRatio = 0.9f, stiffness = 700f)),
                 expandFrom = Alignment.Bottom,
             ),
         exit =
             shrinkVertically(
-                animationSpec = spring(dampingRatio = 0.9f, stiffness = 700f),
+                animationSpec = spatialMotion(spring(dampingRatio = 0.9f, stiffness = 700f)),
                 shrinkTowards = Alignment.Bottom,
             ),
     ) {

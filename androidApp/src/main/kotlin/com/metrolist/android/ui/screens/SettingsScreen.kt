@@ -77,6 +77,7 @@ import com.metrolist.android.utils.launchSafely
 import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.android.viewmodels.HomeViewModel
 import com.metrolist.android.viewmodels.SearchViewModel
+import com.metrolist.android.widget.rememberWidgetPreviews
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_font_active
 import com.metrolist.shared.generated.resources.app_font_applied
@@ -447,6 +448,7 @@ fun SettingsScreen(
                     },
                     usesWideMiniPlayer = usesWideMiniPlayer,
                     miniPlayerPreview = { MiniPlayerPreview(wide = usesWideMiniPlayer) },
+                    widgetPreviews = rememberWidgetPreviews(),
                     rememberMetroEqProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
                     onClose = onNavigateBack,
                     onOpenArtist = onNavigateToArtist,

@@ -106,6 +106,7 @@ import com.metrolist.shared.ui.memphis.Button
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.theme.dimmed
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import com.metrolist.shared.utils.MetrolistClock
 import com.metrolist.shared.utils.formatDuration
@@ -858,7 +859,7 @@ private fun DiscordTemplateTextField(
                     Text(
                         placeholder,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.dimmed(0.5f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth(),

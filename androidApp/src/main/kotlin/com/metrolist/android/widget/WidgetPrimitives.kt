@@ -41,7 +41,7 @@ internal data class WidgetState(
     val currentPosition: Long,
 )
 
-private const val ARTWORK_CORNER_FRACTION = 0.28f
+private const val ARTWORK_CORNER_FRACTION = 0f
 private const val MAX_WIDGET_ARTWORK_SIZE = 240
 private const val SHAPE_MASK_SIZE = 96
 private const val PILL_ARTWORK_WIDTH = 280
@@ -87,6 +87,9 @@ internal fun getCookieBitmap(bitmap: Bitmap): Bitmap = getPolygonBitmap(bitmap, 
 internal fun getCookie9Bitmap(bitmap: Bitmap): Bitmap = getPolygonBitmap(bitmap, MaterialShapes.Cookie9Sided)
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
+internal fun getCircleBitmap(bitmap: Bitmap): Bitmap = getPolygonBitmap(bitmap, MaterialShapes.Circle)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private fun getPolygonBitmap(
     bitmap: Bitmap,
     polygon: RoundedPolygon,
@@ -109,7 +112,7 @@ internal fun getPillArtworkBitmap(
     val output = createBitmap(PILL_ARTWORK_WIDTH, PILL_ARTWORK_HEIGHT)
     val canvas = Canvas(output)
     val rect = RectF(0f, 0f, PILL_ARTWORK_WIDTH.toFloat(), PILL_ARTWORK_HEIGHT.toFloat())
-    val radius = PILL_ARTWORK_HEIGHT / 2f
+    val radius = 0f
     val paint =
         Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
             shader = widgetArtworkShader(bitmap, PILL_ARTWORK_WIDTH, PILL_ARTWORK_HEIGHT)
@@ -129,7 +132,7 @@ internal fun getWideCardArtworkBitmap(bitmap: Bitmap): Bitmap {
     val output = createBitmap(WIDE_CARD_ARTWORK_WIDTH, WIDE_CARD_ARTWORK_HEIGHT)
     val canvas = Canvas(output)
     val rect = RectF(0f, 0f, WIDE_CARD_ARTWORK_WIDTH.toFloat(), WIDE_CARD_ARTWORK_HEIGHT.toFloat())
-    val radius = WIDE_CARD_ARTWORK_HEIGHT * 0.24f
+    val radius = 0f
     val paint =
         Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
             shader = widgetArtworkShader(bitmap, WIDE_CARD_ARTWORK_WIDTH, WIDE_CARD_ARTWORK_HEIGHT)
@@ -154,7 +157,7 @@ private fun createMaterialShapeMask(polygon: RoundedPolygon): Bitmap {
 private fun createPillMask(): Bitmap {
     val output = createBitmap(PILL_ARTWORK_WIDTH, PILL_ARTWORK_HEIGHT)
     val rect = RectF(0f, 0f, PILL_ARTWORK_WIDTH.toFloat(), PILL_ARTWORK_HEIGHT.toFloat())
-    val radius = PILL_ARTWORK_HEIGHT / 2f
+    val radius = 0f
     val paint =
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
@@ -235,7 +238,7 @@ internal fun RemoteViews.setWidgetProgress(
     duration: Long,
     currentPosition: Long,
 ) {
-    val fraction = if (duration > 0) (currentPosition.toFloat() / duration.toFloat()).coerceIn(0f, 1f) else 0f
+    val fraction = progressFraction(duration, currentPosition)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         setViewVisibility(ids.bar, View.VISIBLE)
         setViewVisibility(ids.track, View.GONE)
@@ -251,6 +254,21 @@ internal fun RemoteViews.setWidgetProgress(
         setInt(ids.fill, "setImageLevel", (fraction * WIDGET_PROGRESS_LEVEL_MAX).toInt())
     }
 }
+
+/** Fills the ring around the mini player artwork, which takes a level on every Android version. */
+internal fun RemoteViews.setMiniPlayerProgress(
+    duration: Long,
+    currentPosition: Long,
+) = setInt(
+    R.id.widget_mini_ring_fill,
+    "setImageLevel",
+    (progressFraction(duration, currentPosition) * WIDGET_PROGRESS_LEVEL_MAX).toInt(),
+)
+
+private fun progressFraction(
+    duration: Long,
+    currentPosition: Long,
+): Float = if (duration > 0) (currentPosition.toFloat() / duration.toFloat()).coerceIn(0f, 1f) else 0f
 
 internal fun formatWidgetDuration(
     context: Context,

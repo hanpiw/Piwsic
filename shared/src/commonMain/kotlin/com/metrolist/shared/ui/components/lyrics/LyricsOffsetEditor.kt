@@ -73,6 +73,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.FilledTonalIconButton
 import com.metrolist.shared.ui.memphis.Slider
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
+import com.metrolist.shared.ui.theme.dimmed
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
@@ -254,7 +255,7 @@ fun LyricsOffsetEditor(
                     Text(
                         text = stringResource(Res.string.milliseconds_unit),
                         style = MaterialTheme.typography.titleMedium,
-                        color = contentColor.copy(alpha = 0.7f),
+                        color = contentColor.dimmed(0.7f),
                         modifier = Modifier.padding(start = 4.dp, bottom = 6.dp),
                     )
                 }
@@ -266,7 +267,7 @@ fun LyricsOffsetEditor(
                             else -> stringResource(Res.string.lyrics_offset_in_sync)
                         },
                     style = MaterialTheme.typography.labelLarge,
-                    color = contentColor.copy(alpha = 0.7f),
+                    color = contentColor.dimmed(0.7f),
                 )
             }
             FilledTonalIconButton(

@@ -377,6 +377,7 @@ import com.metrolist.shared.ui.screens.pageKey
 import com.metrolist.shared.ui.screens.toHomeSection
 import com.metrolist.shared.ui.settings.SettingsPageId
 import com.metrolist.shared.ui.theme.resolveThemeSeedColor
+import com.metrolist.shared.ui.theme.spatialMotion
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.LocalContentBackdrop
 import com.metrolist.shared.ui.utils.LocalMouseScrollFactors
@@ -935,7 +936,7 @@ fun MetrolistApp(
         val navigationVisibilityProgress =
             animateFloatAsState(
                 targetValue = if (shouldShowNavigationBar) 1f else 0f,
-                animationSpec = spring(dampingRatio = 0.9f, stiffness = 700f),
+                animationSpec = spatialMotion(spring(dampingRatio = 0.9f, stiffness = 700f)),
                 label = "navigationVisibility",
             )
         val hasBottomNavigation = navigationSuiteType.isNavigationBar
@@ -1444,7 +1445,7 @@ fun MetrolistApp(
                             playerBottomSheetState.targetAnchor != EXPANDED_ANCHOR
                         ) {
                             playerBottomSheetState.collapse(
-                                spring(dampingRatio = 0.9f, stiffness = 700f),
+                                spatialMotion(spring(dampingRatio = 0.9f, stiffness = 700f)),
                             )
                         }
                     }

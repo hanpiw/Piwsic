@@ -19,7 +19,7 @@
         android:gravity="top|left">
         <shape>
             <solid android:color="@color/widget_text_primary" />
-            <corners android:radius="5dp" />
+            <corners android:radius="0dp" />
         </shape>
     </item>
     <item
@@ -30,7 +30,7 @@
         android:gravity="top|left">
         <shape>
             <solid android:color="@color/widget_text_secondary" />
-            <corners android:radius="4dp" />
+            <corners android:radius="0dp" />
         </shape>
     </item>
     <item
@@ -42,10 +42,10 @@
         <shape android:shape="rectangle">
             <solid android:color="@color/widget_primary" />
             <corners
-                android:topLeftRadius="100dp"
-                android:bottomLeftRadius="100dp"
-                android:topRightRadius="@dimen/widget_group_inner_radius"
-                android:bottomRightRadius="@dimen/widget_group_inner_radius" />
+                android:topLeftRadius="0dp"
+                android:bottomLeftRadius="0dp"
+                android:topRightRadius="0dp"
+                android:bottomRightRadius="0dp" />
         </shape>
     </item>
     <item
@@ -89,10 +89,10 @@
         <shape android:shape="rectangle">
             <solid android:color="@color/widget_primary" />
             <corners
-                android:topLeftRadius="@dimen/widget_group_inner_radius"
-                android:bottomLeftRadius="@dimen/widget_group_inner_radius"
-                android:topRightRadius="100dp"
-                android:bottomRightRadius="100dp" />
+                android:topLeftRadius="0dp"
+                android:bottomLeftRadius="0dp"
+                android:topRightRadius="0dp"
+                android:bottomRightRadius="0dp" />
         </shape>
     </item>
     <item
@@ -121,7 +121,7 @@
         android:gravity="top|left">
         <shape android:shape="rectangle">
             <solid android:color="@color/widget_primary" />
-            <corners android:radius="100dp" />
+            <corners android:radius="0dp" />
         </shape>
     </item>
     <item

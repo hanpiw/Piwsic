@@ -16,7 +16,7 @@ Only a complete lookup counts as a miss. Timeouts, rate limits and server errors
 
 Desktop tries enabled Spotify Canvas and Apple Music providers in the configured source order and stops at the first result. A miss or provider failure starts the next lookup; cancellation stops the request. This avoids unused fallback requests on a preferred-provider hit, while misses wait for the preferred lookup before trying the fallback. Desktop asks Apple Music for the square result without resolving a separate tall variant. Existing complete Apple cache entries remain reusable; square-only results use separate cache keys so they cannot suppress tall artwork for other callers. Android keeps its existing lookup flow and square/tall resolution.
 
-Tapping the small cover beside the title in the portrait player hides the canvas for that song and shows the large cover. Tapping the large cover brings the canvas back. The choice is saved per song in `hiddenCanvasSongIdsJson`. Canvas lookups and preloads skip hidden songs, while Apple Music animated covers still play when enabled.
+Tapping the small cover beside the title in the portrait player hides the canvas for that song and shows the large cover. Tapping the large cover brings the canvas back. In portrait the cover shrinks as soon as the canvas source is known, and the canvas fades in behind it on its first frame. Landscape layouts have no small cover, so they keep the still cover until that frame. If the canvas fails, the large cover returns. The choice is saved per song in `hiddenCanvasSongIdsJson`. Canvas lookups and preloads skip hidden songs, while Apple Music animated covers still play when enabled.
 
 During a Mix blend the shared player hides the animated cover and closes its decoder. The two cookies only redraw while they move, at the start and the end of the blend.
 
@@ -49,6 +49,16 @@ When skipping in the expanded player, keep the displayed track and decoded cover
 Expanded-player artwork swipes show neighboring queue covers in portrait, tablet and landscape layouts, with directions mirrored in RTL. Swiping is enabled by default and respects the saved gesture setting, TV and touch-exploration restrictions, and Listen Together guest lock. Navigation stays available when neighboring covers match or are missing, and Android next-track availability includes unloaded playlist pages. Next-swipe availability follows the playback controller, including iOS autoplay restrictions and settings changes while paused. Repeat All previews wrap within the playback queue, excluding recommendations displayed after it. Android omits the next preview when another playlist page must load before repeat wrapping. Repeated Next requests during that load share one deferred skip, which applies only to the original queue entry. A swipe keeps its starting queue-entry identity and recenters without navigating if playback changes during the drag or settle. Restart detection checks the backend queue entry so an early position reset during a track change does not release the preview. A new swipe can cancel the artwork hold once playback confirms the new entry. If a queue change selects a different cover, release the frozen preview immediately. Seek feedback draws above the held cover, and landscape clips the swipe lane even with zero edge padding. A matching preview follows the queue entry until replacement artwork is ready or the five-second artwork wait expires; restarting the same song or cancelling a gesture releases it.
 
 Transport buttons, seek bars, playback progress and their time labels stay left to right in RTL layouts in every player, mini-player and widget, because they follow playback time and not reading direction. Use `Arrangement.Absolute` for rows that hold them. `PlaybackProgressSlider` sets its own left-to-right direction.
+
+## Widget layouts
+
+`WidgetLayout.kt` in `shared` holds the buttons, groups and content each home screen widget shows, with the limits of every design. Settings stores only changed layouts. `fitting` hides buttons in reverse `WidgetControl` order when space runs out. The turntable applies that order separately to the top and bottom rows so each group stays in its chosen corner.
+
+Android turns a launcher size into a number of slots in `musicWidgetSizePolicy` and `WidgetButtonSize`, and `bindWidgetButtons` adds one RemoteViews per button. iOS widgets have fixed families, so `IosWidgetLayouts` computes the buttons for each family and writes them to the app group for the extension.
+
+The mini player widget copies `ExpressiveMiniPlayer`: its colors, sizes and artwork shape setting. Change both together. Its progress ring is smooth because widgets cannot animate the in-app wave.
+
+The settings previews use the same renderers as the home screen. Android applies the widget's RemoteViews, and the iOS app target compiles the WidgetKit views and hosts them through `WidgetPreviewHost.swift`. Pass `WidgetFamily` to those views as a parameter, because only WidgetKit sets the environment value.
 
 ## Android artwork blur
 

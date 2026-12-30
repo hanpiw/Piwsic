@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.settings.Settings
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -66,7 +67,12 @@ fun Modifier.memphisBackdrop(color: Color = MaterialTheme.colorScheme.surface): 
     // Pure black is chosen to save power on OLED screens, so it stays empty.
     if (color == Color.Black || color.alpha < 1f) return this
     val accents = LocalMemphisAccents.current.colors
-    val strength = if (color.luminance() > 0.5f) 0.5f else 0.34f
+    val strength =
+        when {
+            Settings.shared.usesHighContrast -> 0.18f
+            color.luminance() > 0.5f -> 0.5f
+            else -> 0.34f
+        }
     return drawWithCache { backdrop(color, accents.map { lerp(color, it, strength) }) }
 }
 

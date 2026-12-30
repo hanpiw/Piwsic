@@ -53,11 +53,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -128,6 +133,7 @@ import com.metrolist.shared.ui.navigation.PredictiveNavigationContent
 import com.metrolist.shared.ui.navigation.rememberHingeSplitState
 import com.metrolist.shared.ui.navigation.rememberNavigationMotion
 import com.metrolist.shared.ui.navigation.widthBreakpoint
+import com.metrolist.shared.ui.theme.resizeMotion
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.ui.utils.segmentedGroupShape
@@ -300,6 +306,9 @@ internal fun SharedSettingsRegistryScreen(
                             if (host.platform == SettingsPlatform.DESKTOP) {
                                 PlaylistImportProgressIndicator()
                             }
+                            if (!canNavigateBackFromSettings(pageStack, expanded = true)) {
+                                SupportedLinksAction(registry, onPageSelected = { openPage(it) })
+                            }
                             IconButton(onClick = host.onClose, shapes = IconButtonDefaults.shapes()) {
                                 Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close))
                             }
@@ -424,6 +433,14 @@ private fun CompactSettingsHome(
                     }
                 },
                 actions = {
+                    SupportedLinksAction(
+                        registry = registry,
+                        onPageSelected = onPageSelected,
+                        modifier =
+                            Modifier.focusProperties {
+                                if (isTv) down = contentFocusRequester
+                            },
+                    )
                     if (host.platform == SettingsPlatform.DESKTOP) {
                         PlaylistImportProgressIndicator()
                         IconButton(onClick = host.onClose, shapes = IconButtonDefaults.shapes()) {
@@ -454,6 +471,28 @@ private fun CompactSettingsHome(
                         bottom = 24.dp + host.bottomContentPadding,
                     ),
             )
+        }
+    }
+}
+
+@Composable
+private fun SupportedLinksAction(
+    registry: SettingsUiRegistry,
+    onPageSelected: (SettingsPageId) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val page = registry[SettingsPageId.SUPPORTED_LINKS] ?: return
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Below),
+        tooltip = { PlainTooltip { Text(page.title) } },
+        state = rememberTooltipState(),
+    ) {
+        IconButton(
+            onClick = { onPageSelected(page.id) },
+            modifier = modifier,
+            shapes = IconButtonDefaults.shapes(),
+        ) {
+            Icon(page.icon, page.title)
         }
     }
 }
@@ -766,8 +805,8 @@ private fun SettingsPageList(
                 item("heading_${group.id}", contentType = "heading") {
                     AnimatedVisibility(
                         visible = mainSwitch?.checked != false || groupIndex == 0,
-                        enter = expandVertically() + fadeIn(),
-                        exit = shrinkVertically() + fadeOut(),
+                        enter = expandVertically(resizeMotion()) + fadeIn(),
+                        exit = shrinkVertically(resizeMotion()) + fadeOut(),
                     ) {
                         Box(
                             Modifier.padding(
@@ -793,8 +832,8 @@ private fun SettingsPageList(
                     val item = group.items[index]
                     AnimatedVisibility(
                         visible = mainSwitch?.checked != false || groupIndex == 0,
-                        enter = expandVertically() + fadeIn(),
-                        exit = shrinkVertically() + fadeOut(),
+                        enter = expandVertically(resizeMotion()) + fadeIn(),
+                        exit = shrinkVertically(resizeMotion()) + fadeOut(),
                     ) {
                         Box(
                             Modifier
@@ -853,8 +892,8 @@ private fun SettingsPageList(
                     item("integration_description") {
                         AnimatedVisibility(
                             visible = mainSwitch.checked == false,
-                            enter = expandVertically() + fadeIn(),
-                            exit = shrinkVertically() + fadeOut(),
+                            enter = expandVertically(resizeMotion()) + fadeIn(),
+                            exit = shrinkVertically(resizeMotion()) + fadeOut(),
                         ) {
                             Text(
                                 text = mainSwitch.description.orEmpty(),

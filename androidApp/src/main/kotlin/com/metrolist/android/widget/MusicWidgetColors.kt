@@ -43,6 +43,8 @@ internal data class WidgetThemeConfig(
     val dynamicTheme: Boolean,
     val selectedThemeColor: Long,
     val paletteStyle: ThemePaletteStyle,
+    val highContrast: Boolean,
+    val miniPlayerCookieArtwork: Boolean,
 ) {
     companion object {
         fun fromSettings(): WidgetThemeConfig =
@@ -53,6 +55,8 @@ internal data class WidgetThemeConfig(
                 dynamicTheme = Settings.shared.dynamicTheme,
                 selectedThemeColor = Settings.shared.selectedThemeColor,
                 paletteStyle = Settings.shared.themePaletteStyle,
+                highContrast = Settings.shared.highContrast,
+                miniPlayerCookieArtwork = Settings.shared.expressiveMiniPlayerCookieArtwork,
             )
     }
 }
@@ -62,12 +66,13 @@ internal fun resolveWidgetColorSchemes(
     artworkSeed: Color?,
     config: WidgetThemeConfig = WidgetThemeConfig.fromSettings(),
 ): WidgetColorSchemes {
-    val contrast =
+    val systemContrast =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             context.getSystemService(UiModeManager::class.java)?.contrast?.toDouble() ?: 0.0
         } else {
             0.0
         }
+    val contrast = if (config.highContrast) 1.0 else systemContrast
     val songArtworkColorsEnabled = config.materialYouEnabled && config.dynamicTheme
     val effectiveArtworkSeed = artworkSeed.takeIf { songArtworkColorsEnabled }
 
@@ -86,7 +91,7 @@ internal fun resolveWidgetColorSchemes(
 
                 config.materialYouEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                     val wallpaperSeed = Color(context.getColor(android.R.color.system_accent1_500))
-                    if (shouldUseSystemDynamicColors(config.paletteStyle, wallpaperSeed)) {
+                    if (contrast == systemContrast && shouldUseSystemDynamicColors(config.paletteStyle, wallpaperSeed)) {
                         systemDynamicColorScheme(context, isDark).orIfIllegible(isDark) {
                             themeColorScheme(wallpaperSeed, isDark, config.paletteStyle, contrast)
                         }
