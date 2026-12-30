@@ -368,7 +368,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        applicationId = "com.layang.music"
         minSdk = 24
         targetSdk = 37
         versionCode = 158
@@ -378,8 +378,8 @@ android {
         vectorDrawables.useSupportLibrary = true
 
         buildConfigField("Long", "DISCORD_APP_ID", "1447278780795064401L")
-        // The primitive type makes this a compile-time constant, so foss builds drop the code it guards.
-        buildConfigField("boolean", "UPDATER_ENABLED", "true")
+        // Off in this fork: the updater reads Metrolist's releases, whose APKs have another signature and no floating lyrics.
+        buildConfigField("boolean", "UPDATER_ENABLED", "false")
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
     }
 
