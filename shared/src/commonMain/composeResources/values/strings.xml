@@ -6368,4 +6368,34 @@
     <string name="remote_api_revoke">Revoke</string>
     <!-- Translators: %1$s is the name of a client. -->
     <string name="remote_api_revoke_message">%1$s is disconnected and can no longer connect. This cannot be undone.</string>
+
+    <!-- Floating lyrics: the current line drawn over other apps on Android. -->
+    <string name="floating_lyrics">Floating lyrics</string>
+    <string name="floating_lyrics_overview">Show the current line over other apps and games</string>
+    <string name="floating_lyrics_enable_desc">Appears when you leave the app. Touches go through to the app or game underneath.</string>
+    <string name="floating_lyrics_permission">Allow display over other apps</string>
+    <string name="floating_lyrics_permission_desc">Floating lyrics need this permission. Tap to open the system setting.</string>
+    <string name="floating_lyrics_restricted">Is the permission greyed out?</string>
+    <!-- Translators: "Allow restricted settings" is the name of an item in Android's App info menu. Use the wording your language's Android shows. -->
+    <string name="floating_lyrics_restricted_desc">Tap to open App info, then open the ⋮ menu and choose Allow restricted settings</string>
+    <string name="floating_lyrics_position">Position</string>
+    <string name="floating_lyrics_position_bottom">Bottom</string>
+    <string name="floating_lyrics_position_center">Center</string>
+    <string name="floating_lyrics_position_top">Top</string>
+    <string name="floating_lyrics_offset">Distance from the edge</string>
+    <string name="floating_lyrics_opacity">Opacity</string>
+    <!-- Translators: %1$s is a percentage such as 80%. -->
+    <string name="floating_lyrics_opacity_limit">Android blocks touches under overlays above %1$s, so this is the maximum</string>
+    <string name="floating_lyrics_background">Dark background</string>
+    <string name="floating_lyrics_background_desc">Keeps the text readable over bright screens</string>
+    <string name="floating_lyrics_second_line">Second line</string>
+    <string name="floating_lyrics_second_line_next">Next line</string>
+    <string name="floating_lyrics_second_line_translation">Translation</string>
+    <string name="floating_lyrics_hide_when_paused">Hide when paused</string>
+    <string name="floating_lyrics_add_tile">Add a Quick Settings tile</string>
+    <string name="floating_lyrics_add_tile_desc">Turn floating lyrics on or off without leaving your game</string>
+    <!-- Translators: Sample lyric lines in the settings preview, not from a real song. -->
+    <string name="floating_lyrics_preview_line">Your lyrics float right here</string>
+    <string name="floating_lyrics_preview_next">and your game keeps every tap</string>
+    <string name="floating_lyrics_preview_translation">The translation goes here</string>
 </resources>

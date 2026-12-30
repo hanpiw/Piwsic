@@ -115,6 +115,16 @@ fun rememberMetrolistSettingsRegistry(
                         )
                     }
 
+                    SettingsPageId.FLOATING_LYRICS -> {
+                        listOf(
+                            Res.string.floating_lyrics_position,
+                            Res.string.floating_lyrics_opacity,
+                            Res.string.floating_lyrics_background,
+                            Res.string.floating_lyrics_second_line,
+                            Res.string.floating_lyrics_hide_when_paused,
+                        )
+                    }
+
                     SettingsPageId.UPDATES -> {
                         listOf(
                             Res.string.updates_auto_check,
@@ -198,6 +208,13 @@ fun rememberMetrolistSettingsRegistry(
         stringResource(Res.string.settings_android_auto_overview),
         MetrolistIcons.Outlined.Settings,
         SettingsTone.ORANGE,
+    )
+    customPage(
+        SettingsPageId.FLOATING_LYRICS,
+        stringResource(Res.string.floating_lyrics),
+        stringResource(Res.string.floating_lyrics_overview),
+        MetrolistIcons.Outlined.Lyrics,
+        SettingsTone.ROSE,
     )
     customPage(
         SettingsPageId.STORAGE,

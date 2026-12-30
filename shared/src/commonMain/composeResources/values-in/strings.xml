@@ -2394,4 +2394,31 @@
     <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
+
+    <!-- Floating lyrics: the current line drawn over other apps on Android. -->
+    <string name="floating_lyrics">Lirik mengambang</string>
+    <string name="floating_lyrics_overview">Tampilkan baris lirik di atas aplikasi dan game lain</string>
+    <string name="floating_lyrics_enable_desc">Muncul saat kamu keluar dari aplikasi. Sentuhan tetap diteruskan ke aplikasi atau game di bawahnya.</string>
+    <string name="floating_lyrics_permission">Izinkan tampil di atas aplikasi lain</string>
+    <string name="floating_lyrics_permission_desc">Lirik mengambang butuh izin ini. Ketuk untuk membuka pengaturan sistem.</string>
+    <string name="floating_lyrics_restricted">Izinnya tidak bisa diaktifkan?</string>
+    <string name="floating_lyrics_restricted_desc">Ketuk untuk membuka Info aplikasi, lalu buka menu ⋮ dan pilih Izinkan setelan terbatas</string>
+    <string name="floating_lyrics_position">Posisi</string>
+    <string name="floating_lyrics_position_bottom">Bawah</string>
+    <string name="floating_lyrics_position_center">Tengah</string>
+    <string name="floating_lyrics_position_top">Atas</string>
+    <string name="floating_lyrics_offset">Jarak dari tepi</string>
+    <string name="floating_lyrics_opacity">Opasitas</string>
+    <string name="floating_lyrics_opacity_limit">Android memblokir sentuhan di bawah overlay di atas %1$s, jadi ini batas maksimalnya</string>
+    <string name="floating_lyrics_background">Latar gelap</string>
+    <string name="floating_lyrics_background_desc">Teks tetap terbaca di layar yang terang</string>
+    <string name="floating_lyrics_second_line">Baris kedua</string>
+    <string name="floating_lyrics_second_line_next">Baris berikutnya</string>
+    <string name="floating_lyrics_second_line_translation">Terjemahan</string>
+    <string name="floating_lyrics_hide_when_paused">Sembunyikan saat dijeda</string>
+    <string name="floating_lyrics_add_tile">Tambahkan tile Setelan Cepat</string>
+    <string name="floating_lyrics_add_tile_desc">Nyalakan atau matikan lirik mengambang tanpa keluar dari game</string>
+    <string name="floating_lyrics_preview_line">Lirikmu mengambang di sini</string>
+    <string name="floating_lyrics_preview_next">dan semua sentuhan tetap masuk ke game</string>
+    <string name="floating_lyrics_preview_translation">Terjemahannya muncul di sini</string>
 </resources>

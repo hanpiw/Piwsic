@@ -57,6 +57,7 @@ import com.metrolist.android.ui.screens.settings.AndroidAboutScreen
 import com.metrolist.android.ui.screens.settings.AndroidAutoScreen
 import com.metrolist.android.ui.screens.settings.BackupRestoreScreen
 import com.metrolist.android.ui.screens.settings.DevtoolsSettingsScreen
+import com.metrolist.android.ui.screens.settings.FloatingLyricsScreen
 import com.metrolist.android.ui.screens.settings.PlaybackBenchmarkSettingsScreen
 import com.metrolist.android.ui.screens.settings.StorageSettingsScreen
 import com.metrolist.android.ui.screens.settings.UpdateDetailsScreen
@@ -68,7 +69,9 @@ import com.metrolist.android.utils.IconUtils
 import com.metrolist.android.utils.QuickFontManager
 import com.metrolist.android.utils.SentryManager
 import com.metrolist.android.utils.calculateDirectorySize
+import com.metrolist.android.utils.isAndroidAutomotive
 import com.metrolist.android.utils.isAndroidCrashReportingAvailable
+import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.android.utils.launchSafely
 import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.android.viewmodels.HomeViewModel
@@ -366,6 +369,7 @@ fun SettingsScreen(
             add(SettingsPageId.LYRICS_SOURCES)
             add(SettingsPageId.LYRICS_AI_TRANSLATION)
             add(SettingsPageId.LYRICS_ROMANIZATION)
+            if (!context.isAndroidTv() && !context.isAndroidAutomotive()) add(SettingsPageId.FLOATING_LYRICS)
             add(SettingsPageId.HIDDEN_HOME_ITEMS)
             add(SettingsPageId.HIDDEN_LIBRARY_ITEMS)
             add(SettingsPageId.BLOCKED_ARTISTS)
@@ -535,6 +539,10 @@ fun SettingsScreen(
                             when (page) {
                                 SettingsPageId.ANDROID_AUTO -> {
                                     AndroidAutoScreen(onNavigateBack = onBack)
+                                }
+
+                                SettingsPageId.FLOATING_LYRICS -> {
+                                    FloatingLyricsScreen(onNavigateBack = onBack)
                                 }
 
                                 SettingsPageId.STORAGE -> {

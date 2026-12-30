@@ -68,12 +68,14 @@ import com.metrolist.android.constants.MediaSessionConstants
 import com.metrolist.android.data.PlayHistoryRepository
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.deviceconnect.DeviceConnectMediaRouter
+import com.metrolist.android.floatinglyrics.FloatingLyricsController
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.models.PersistPlayerState
 import com.metrolist.android.models.PlaybackPersistenceWriter
 import com.metrolist.android.models.readPersistPlayerState
 import com.metrolist.android.models.restorePlayerState
 import com.metrolist.android.models.writePersistPlayerState
+import com.metrolist.android.utils.isAndroidAutomotive
 import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.android.widget.EXTRA_WIDGET_COMMAND_TOKEN
 import com.metrolist.android.widget.MetrolistWidgetManager
@@ -908,6 +910,7 @@ class MusicService :
         startPlaybackPersistence()
         startWidgetUpdates()
         startWidgetProgressUpdates()
+        startFloatingLyrics()
         observeSettingsChanges()
 
         running.value = true
@@ -3549,6 +3552,22 @@ class MusicService :
                 }
             },
         )
+    }
+
+    private fun startFloatingLyrics() {
+        // TV and cars have no touch apps to play over, and most of them cannot grant the overlay permission.
+        if (isAndroidTv() || isAndroidAutomotive()) return
+        FloatingLyricsController(
+            context = this,
+            lyricsRepository = getKoin().get(),
+            currentSong = player.currentSong,
+            isPlaying =
+                combine(player.isPlaying, castManager.state, player.queueState) { localPlaying, remote, queueState ->
+                    remote.forQueueEntry(queueState)?.isPlaying ?: localPlaying
+                },
+            positionMs = { media3Player?.currentPosition ?: player.getRealtimePositionMs() },
+            playbackSpeed = { media3Player?.playbackParameters?.speed ?: 1f },
+        ).start(serviceScope)
     }
 
     private fun updateWidgetProgressNow() {

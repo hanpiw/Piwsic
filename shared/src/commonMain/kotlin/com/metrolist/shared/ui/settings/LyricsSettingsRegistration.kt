@@ -228,6 +228,14 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
             }
         }
         group("lyricsAdvanced", stringResource(Res.string.lyrics_settings_title)) {
+            if (SettingsPageId.FLOATING_LYRICS in host.availablePages) {
+                navigation(
+                    "floatingLyrics",
+                    stringResource(Res.string.floating_lyrics),
+                    SettingsPageId.FLOATING_LYRICS,
+                    description = stringResource(Res.string.floating_lyrics_overview),
+                )
+            }
             if (SettingsPageId.LYRICS_SOURCES in host.availablePages) {
                 navigation(
                     "sources",

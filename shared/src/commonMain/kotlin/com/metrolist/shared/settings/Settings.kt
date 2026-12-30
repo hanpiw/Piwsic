@@ -118,6 +118,14 @@ import com.metrolist.shared.constants.ExpressiveMiniPlayerBackgroundStyleKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerButtonsKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerCookieArtworkKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerShapeMotionKey
+import com.metrolist.shared.constants.FloatingLyricsAnchorKey
+import com.metrolist.shared.constants.FloatingLyricsBackgroundKey
+import com.metrolist.shared.constants.FloatingLyricsEnabledKey
+import com.metrolist.shared.constants.FloatingLyricsHideWhenPausedKey
+import com.metrolist.shared.constants.FloatingLyricsOffsetKey
+import com.metrolist.shared.constants.FloatingLyricsOpacityKey
+import com.metrolist.shared.constants.FloatingLyricsSecondLineKey
+import com.metrolist.shared.constants.FloatingLyricsTextSizeKey
 import com.metrolist.shared.constants.FloatingNavBarKey
 import com.metrolist.shared.constants.FloatingTopBarKey
 import com.metrolist.shared.constants.ForceBottomNavBarKey
@@ -644,6 +652,14 @@ class Settings(
     var lyricsAlwaysShowBackgroundLines by preference(LyricsAlwaysShowBackgroundLinesKey, false)
     var subtitleTextSize by preference(16f)
     var lyricsClickToSeek by preference(true)
+    var floatingLyricsEnabled by preference(FloatingLyricsEnabledKey, false)
+    var floatingLyricsAnchor by preference(FloatingLyricsAnchorKey, FloatingLyricsAnchor.BOTTOM)
+    var floatingLyricsOffset by preference(FloatingLyricsOffsetKey, 0.06f)
+    var floatingLyricsTextSize by preference(FloatingLyricsTextSizeKey, 18f)
+    var floatingLyricsOpacity by preference(FloatingLyricsOpacityKey, 1f)
+    var floatingLyricsBackground by preference(FloatingLyricsBackgroundKey, true)
+    var floatingLyricsSecondLine by preference(FloatingLyricsSecondLineKey, FloatingLyricsSecondLine.NEXT_LINE)
+    var floatingLyricsHideWhenPaused by preference(FloatingLyricsHideWhenPausedKey, true)
     var showLyricsOnPlayer by preference(ShowLyricsOnPlayerKey, false)
     var activeLyricsAboveArtwork by preference(ActiveLyricsAboveArtworkKey, false)
     var lyricsActiveByRealTiming by preference(LyricsActiveByRealTimingKey, false)
@@ -1712,6 +1728,8 @@ class Settings(
                     CarLightsDeviceNameKey,
                     AudioOffloadFailedBuildKey,
                     PlayAlongsideOtherAppsKey,
+                    // Each device has to grant the overlay permission itself.
+                    FloatingLyricsEnabledKey,
                     "knownUploadIdsJson",
                     "hasNewUploads",
                     "desktopOnboardingComplete",
