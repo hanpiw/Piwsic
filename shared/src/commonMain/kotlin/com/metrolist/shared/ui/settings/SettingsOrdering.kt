@@ -136,7 +136,14 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 }
 
                 SettingsPageId.LYRICS to "behavior" -> {
-                    listOf("showLyricsOnPlayer", "activeLyricsAboveArtwork", "lyricsAutoScroll", "lyricsClickToSeek", "hideStatusBar")
+                    listOf(
+                        "floatingLyrics",
+                        "showLyricsOnPlayer",
+                        "activeLyricsAboveArtwork",
+                        "lyricsAutoScroll",
+                        "lyricsClickToSeek",
+                        "hideStatusBar",
+                    )
                 }
 
                 SettingsPageId.LYRICS to "display" -> {
