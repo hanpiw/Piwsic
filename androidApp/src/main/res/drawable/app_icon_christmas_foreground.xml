@@ -4,21 +4,53 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Metrolist note (same path and stroke as ic_launcher_foreground.xml) with a santa hat. -->
-    <!-- The pair is nudged down 4.88dp so the hat stays inside the 66dp adaptive-icon safe circle. -->
     <group
-        android:translateY="4.88">
+        android:scaleX="0.056"
+        android:scaleY="0.056"
+        android:translateX="22.640"
+        android:translateY="27.680">
         <group
-            android:scaleX="1.692"
-            android:scaleY="1.6875"
-            android:translateX="28.08"
-            android:translateY="27.0">
+            android:translateX="44"
+            android:translateY="44">
             <path
-                android:fillColor="#00000000"
-                android:strokeColor="#FFFFFF"
-                android:strokeWidth="5.0"
-                android:pathData="M9.5,15.5L3.707,21.293C3.317,21.684 3.317,22.317 3.707,22.707L9.293,28.293C9.683,28.684 10.317,28.684 10.707,28.293L16.707,22.293C16.895,22.105 17,21.851 17,21.586V4.468C17,3.578 18.074,3.132 18.705,3.759L28,13" />
+                android:fillColor="#121212"
+                android:fillType="evenOdd"
+                android:pathData="M440,150 H640 A195,195 0 0 1 640,540 H570 V731 H440 Z M570,275 V415 H630 A70,70 0 0 0 630,275 Z"
+                android:strokeColor="#121212"
+                android:strokeWidth="60" />
+            <path
+                android:fillColor="#121212"
+                android:fillType="evenOdd"
+                android:pathData="M234.0,831.7 A178,122 -22 1 1 564.0,698.3 A178,122 -22 1 1 234.0,831.7 Z"
+                android:strokeColor="#121212"
+                android:strokeWidth="60" />
         </group>
+        <path
+            android:fillColor="#121212"
+            android:fillType="evenOdd"
+            android:pathData="M440,150 H640 A195,195 0 0 1 640,540 H570 V731 H440 Z M570,275 V415 H630 A70,70 0 0 0 630,275 Z"
+            android:strokeColor="#121212"
+            android:strokeWidth="60" />
+        <path
+            android:fillColor="#121212"
+            android:fillType="evenOdd"
+            android:pathData="M234.0,831.7 A178,122 -22 1 1 564.0,698.3 A178,122 -22 1 1 234.0,831.7 Z"
+            android:strokeColor="#121212"
+            android:strokeWidth="60" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M440,150 H640 A195,195 0 0 1 640,540 H570 V731 H440 Z M570,275 V415 H630 A70,70 0 0 0 630,275 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M234.0,831.7 A178,122 -22 1 1 564.0,698.3 A178,122 -22 1 1 234.0,831.7 Z" />
+    </group>
+    <group
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateX="1.6"
+        android:translateY="1.2">
         <group
             android:pivotX="58"
             android:pivotY="31.975"

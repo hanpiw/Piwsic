@@ -1,19 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="1000"
-    android:viewportHeight="1000">
+    android:viewportWidth="108"
+    android:viewportHeight="108">
     <group
-        android:pivotX="491.7"
-        android:pivotY="507"
-        android:scaleX="0.86"
-        android:scaleY="0.86"
-        android:translateX="8.3"
-        android:translateY="-7">
+        android:scaleX="0.0635"
+        android:scaleY="0.0635"
+        android:translateX="19.202"
+        android:translateY="19.392">
+        <group
+            android:translateX="44"
+            android:translateY="44">
+            <path
+                android:fillColor="#7A5516"
+                android:fillType="evenOdd"
+                android:pathData="M440,150 H640 A195,195 0 0 1 640,540 H570 V731 H440 Z M570,275 V415 H630 A70,70 0 0 0 630,275 Z"
+                android:strokeColor="#7A5516"
+                android:strokeWidth="60" />
+            <path
+                android:fillColor="#7A5516"
+                android:fillType="evenOdd"
+                android:pathData="M234.0,831.7 A178,122 -22 1 1 564.0,698.3 A178,122 -22 1 1 234.0,831.7 Z"
+                android:strokeColor="#7A5516"
+                android:strokeWidth="60" />
+        </group>
         <path
-            android:fillColor="#FF0B0A08"
-            android:pathData="M481.00 220.52 A85.5 85.5 0 0 1 626.96 160.06L851.95 385.05L766.05 470.95L602.50 307.40L602.50 636.23 A85.5 85.5 0 0 1 577.46 696.69L431.83 842.32 A85.5 85.5 0 0 1 310.92 842.32L175.56 706.96 A85.5 85.5 0 0 1 175.56 586.04L316.55 445.05L402.45 530.95L286.90 646.50L369.25 728.85 A3 3 0 0 0 373.50 728.85L481.00 621.35Z" />
+            android:fillColor="#121212"
+            android:fillType="evenOdd"
+            android:pathData="M440,150 H640 A195,195 0 0 1 640,540 H570 V731 H440 Z M570,275 V415 H630 A70,70 0 0 0 630,275 Z" />
+        <path
+            android:fillColor="#121212"
+            android:fillType="evenOdd"
+            android:pathData="M234.0,831.7 A178,122 -22 1 1 564.0,698.3 A178,122 -22 1 1 234.0,831.7 Z" />
     </group>
 </vector>
