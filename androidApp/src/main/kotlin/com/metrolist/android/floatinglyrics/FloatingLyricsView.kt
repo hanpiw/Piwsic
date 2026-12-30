@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
 import android.text.Layout
 import android.text.SpannableString
 import android.text.Spanned
@@ -25,11 +24,6 @@ internal class FloatingLyricsView(
 
     private val lineView = lyricsText(Typeface.DEFAULT_BOLD, MAIN_COLOR)
     private val secondLineView = lyricsText(Typeface.DEFAULT, SECOND_COLOR)
-    private val pill =
-        GradientDrawable().apply {
-            setColor(BACKGROUND_COLOR)
-            cornerRadius = dp(CORNER_RADIUS_DP).toFloat()
-        }
     private var frame: FloatingLyricsFrame? = null
     private var style: FloatingLyricsStyle? = null
 
@@ -77,7 +71,7 @@ internal class FloatingLyricsView(
     private fun applyStyle(style: FloatingLyricsStyle) {
         lineView.setTextSize(TypedValue.COMPLEX_UNIT_SP, style.textSizeSp)
         secondLineView.setTextSize(TypedValue.COMPLEX_UNIT_SP, style.textSizeSp * SECOND_LINE_SCALE)
-        background = if (style.hasBackground) pill else null
+        setBackgroundColor(if (style.hasBackground) BACKGROUND_COLOR else Color.TRANSPARENT)
     }
 
     private fun highlighted(frame: FloatingLyricsFrame): CharSequence {
@@ -117,7 +111,6 @@ internal class FloatingLyricsView(
         const val SECOND_LINE_SCALE = 0.75f
         const val MAX_WIDTH_FRACTION = 0.8f
         const val MAX_LINES = 2
-        const val CORNER_RADIUS_DP = 16
         const val HORIZONTAL_PADDING_DP = 14
         const val VERTICAL_PADDING_DP = 6
         const val SHADOW_RADIUS_DP = 3
