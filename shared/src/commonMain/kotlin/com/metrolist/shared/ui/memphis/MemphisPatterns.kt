@@ -5,6 +5,7 @@
 
 package com.metrolist.shared.ui.memphis
 
+import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -65,12 +66,12 @@ private val Tile =
 @Composable
 fun Modifier.memphisBackdrop(color: Color = MaterialTheme.colorScheme.surface): Modifier {
     // Pure black is chosen to save power on OLED screens, so it stays empty.
-    if (color == Color.Black || color.alpha < 1f) return this
+    if (color == Color.Black || color.alpha < 1f) return background(color)
     val accents = LocalMemphisAccents.current.colors
     val strength =
         when {
             Settings.shared.usesHighContrast -> 0.18f
-            color.luminance() > 0.5f -> 0.5f
+            color.luminance() > 0.5f -> 0.45f
             else -> 0.34f
         }
     return drawWithCache { backdrop(color, accents.map { lerp(color, it, strength) }) }

@@ -125,6 +125,7 @@ import com.metrolist.shared.ui.memphis.Scaffold
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.memphisBackdrop
 import com.metrolist.shared.ui.memphis.memphisGroup
+import com.metrolist.shared.ui.memphis.memphisGroupRow
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
 import com.metrolist.shared.ui.navigation.AdaptivePanes
@@ -679,7 +680,7 @@ private fun SettingsHomeList(
         state = listState,
         modifier = Modifier.fillMaxSize().desktopArrowScroll(listState),
         contentPadding = contentPadding,
-        verticalArrangement = Arrangement.spacedBy(if (query.isBlank()) 16.dp else 4.dp),
+        verticalArrangement = Arrangement.spacedBy(if (query.isBlank()) 16.dp else 10.dp),
     ) {
         item("search") {
             SettingsSearchField(
@@ -838,7 +839,7 @@ private fun SettingsPageList(
                         Box(
                             Modifier
                                 .padding(horizontal = 16.dp)
-                                .padding(bottom = if (index == group.items.lastIndex) 0.dp else 4.dp),
+                                .memphisGroupRow(group.id, first = index == 0, last = index == group.items.lastIndex),
                         ) {
                             SettingsItemRow(
                                 item =
@@ -1198,7 +1199,12 @@ internal fun SettingsItemGroup(
             }
         }
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPadding).memphisGroup(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = horizontalPadding)
+                    // The page lists its rows lazily and uses this only for the heading.
+                    .then(if (group.items.isEmpty()) Modifier else Modifier.memphisGroup()),
             verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
         ) {
             group.items.forEachIndexed { index, item ->

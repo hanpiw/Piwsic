@@ -22,7 +22,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
@@ -53,6 +52,7 @@ import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.CircleShape
 import com.metrolist.shared.ui.memphis.OutlinedIconButton
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -266,7 +266,7 @@ private fun ExpressiveMiniPlayerButton(
             modifier
                 .size(36.dp)
                 .tvFocusHighlight(CircleShape, scale = 1f, outlined = true)
-                .clip(CircleShape)
+                .memphisClip(CircleShape, raised = false)
                 .background(if (primary) scheme.primary else scheme.onPrimary)
                 .clickable(enabled = state.onClick != null, role = Role.Button) { state.onClick?.invoke() },
         contentAlignment = Alignment.Center,

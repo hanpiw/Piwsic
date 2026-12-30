@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
 
 /**
  * The look every raised element shares: a black outline and a hard shadow in another bright color.
@@ -79,6 +80,33 @@ val MemphisGroupGap = 2.dp
 /** A column whose rows share one outline and shadow. The rows need their own fill and [MemphisGroupGap] between them. */
 @Composable
 fun Modifier.memphisGroup(): Modifier = memphisBox(MaterialTheme.colorScheme.surfaceContainer).background(MaterialTheme.colorScheme.ink)
+
+/**
+ * One row of a [memphisGroup] that a lazy list lays out item by item. The rows sit flush, and those that name the same
+ * [group] get the same shadow.
+ */
+@Composable
+fun Modifier.memphisGroupRow(
+    group: String,
+    first: Boolean,
+    last: Boolean,
+): Modifier {
+    val accents = LocalMemphisAccents.current.colors
+    val shadow = accents[abs(group.hashCode() % accents.size)]
+    val ink = MaterialTheme.colorScheme.ink
+    return drawWithContent {
+        val offset = Memphis.ShadowOffset.toPx()
+        val line = Memphis.Outline.toPx()
+        val top = if (first) offset else 0f
+        drawRect(shadow, Offset(size.width, top), Size(offset, size.height - top + if (last) offset else 0f))
+        if (last) drawRect(shadow, Offset(offset, size.height), Size(size.width - offset, offset))
+        drawContent()
+        drawRect(ink, size = Size(line, size.height))
+        drawRect(ink, Offset(size.width - line, 0f), Size(line, size.height))
+        drawRect(ink, size = Size(size.width, if (first) line else MemphisGroupGap.toPx()))
+        if (last) drawRect(ink, Offset(0f, size.height - line), Size(size.width, line))
+    }
+}
 
 @Composable
 private fun pressProgress(interactionSource: InteractionSource): State<Float> {

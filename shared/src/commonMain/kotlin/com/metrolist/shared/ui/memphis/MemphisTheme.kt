@@ -76,6 +76,7 @@ fun Typography.withDisplayFont(font: FontFamily): Typography {
         headlineSmall = headlineSmall.display(),
         titleLarge = titleLarge.display(),
         titleMedium = titleMedium.display(),
+        titleSmall = titleSmall.display(),
         labelLarge = labelLarge.display(),
         displayLargeEmphasized = displayLargeEmphasized.display(),
         displayMediumEmphasized = displayMediumEmphasized.display(),
@@ -85,6 +86,7 @@ fun Typography.withDisplayFont(font: FontFamily): Typography {
         headlineSmallEmphasized = headlineSmallEmphasized.display(),
         titleLargeEmphasized = titleLargeEmphasized.display(),
         titleMediumEmphasized = titleMediumEmphasized.display(),
+        titleSmallEmphasized = titleSmallEmphasized.display(),
         labelLargeEmphasized = labelLargeEmphasized.display(),
     )
 }

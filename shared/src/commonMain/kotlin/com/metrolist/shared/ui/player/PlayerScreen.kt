@@ -130,6 +130,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.translate
@@ -280,6 +281,7 @@ import com.metrolist.shared.ui.memphis.FilledIconButton
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.ToggleButton
+import com.metrolist.shared.ui.memphis.memphisBackdrop
 import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.settings.SettingsPageId
@@ -1546,9 +1548,10 @@ fun PlayerScreen(
             PlayerBackgroundStyle.BLURRED_ARTWORK,
             PlayerBackgroundStyle.GRADIENT,
             PlayerBackgroundStyle.ANIMATED_GRADIENT,
-            PlayerBackgroundStyle.SOLID,
             PlayerBackgroundStyle.LIQUID,
             -> MaterialTheme.colorScheme.surfaceContainer
+
+            PlayerBackgroundStyle.SOLID -> MaterialTheme.colorScheme.surface
         }
 
     val palette = MaterialTheme.colorScheme
@@ -1964,7 +1967,7 @@ fun PlayerScreen(
                         modifier =
                             Modifier
                                 .fillMaxSize()
-                                .background(backgroundColor),
+                                .memphisBackdrop(backgroundColor),
                     )
 
                     if (isPlayerContentVisible && !isFullscreen) {
@@ -3650,31 +3653,19 @@ fun PlayerScreen(
                     }
 
                     if (isReconnecting) {
-                        // The open queue and players without artwork show app theme colors, not the backdrop the player text expects.
-                        // Gradient lyrics are the exception, because their scrim is built for the player text color.
-                        val hasGradientLyrics =
-                            uiState.isLyricsVisible &&
-                                (
-                                    playerBackground == PlayerBackgroundStyle.GRADIENT ||
-                                        playerBackground == PlayerBackgroundStyle.ANIMATED_GRADIENT
-                                )
-                        // Fullscreen shows only faint artwork behind the player, so the label needs the app color unless a video fills it.
-                        val hasPlayerBackdrop =
-                            if (isFullscreen) {
-                                shouldPresentMusicVideo && !uiState.isLyricsVisible && !uiState.isQueueVisible
-                            } else {
-                                currentSong?.displayThumbnail != null || isCanvasBackdropVisible || hasGradientLyrics
-                            }
-                        val isOnAppSurface = queueCoversPlayer || !hasPlayerBackdrop
                         Text(
                             text = stringResource(Res.string.playback_reconnecting),
                             style = MaterialTheme.typography.labelLarge,
-                            color = if (isOnAppSurface) playerAppColorScheme.onSurface else textBackgroundColor,
+                            color = MaterialTheme.colorScheme.onSurface,
                             modifier =
                                 Modifier
                                     .align(Alignment.TopCenter)
                                     .windowInsetsPadding(playerSystemBars().only(WindowInsetsSides.Top))
-                                    .padding(8.dp),
+                                    // Below the switch between song and video, which it would otherwise cover.
+                                    .padding(top = if (isFullscreen) 8.dp else 60.dp)
+                                    .memphisClip(RectangleShape)
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .padding(horizontal = 12.dp, vertical = 6.dp),
                         )
                     }
 
