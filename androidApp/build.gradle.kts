@@ -368,7 +368,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.layang.music"
+        applicationId = "com.piwsic.music"
         minSdk = 24
         targetSdk = 37
         versionCode = 158
