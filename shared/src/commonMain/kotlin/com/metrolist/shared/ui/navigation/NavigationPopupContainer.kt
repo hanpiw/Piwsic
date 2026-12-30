@@ -1,6 +1,5 @@
 package com.metrolist.shared.ui.navigation
 
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -25,6 +24,7 @@ import androidx.compose.ui.node.PointerInputModifierNode
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.toSize
+import com.metrolist.shared.ui.memphis.CircleShape
 
 internal data class NavigationPopupOrigin(
     val source: NavigationPopupSource,

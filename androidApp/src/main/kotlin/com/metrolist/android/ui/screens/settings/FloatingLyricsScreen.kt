@@ -10,18 +10,16 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
@@ -81,7 +78,11 @@ import com.metrolist.shared.settings.FloatingLyricsOffsetRange
 import com.metrolist.shared.settings.FloatingLyricsSecondLine
 import com.metrolist.shared.settings.FloatingLyricsTextSizeRange
 import com.metrolist.shared.settings.MIN_FLOATING_LYRICS_OPACITY
-import com.metrolist.shared.ui.utils.segmentedGroupShape
+import com.metrolist.shared.ui.memphis.MemphisGroupGap
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Slider
+import com.metrolist.shared.ui.memphis.memphisClip
+import com.metrolist.shared.ui.memphis.memphisGroup
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import com.metrolist.shared.settings.Settings as SharedSettings
@@ -199,13 +200,15 @@ fun FloatingLyricsScreen(onNavigateBack: () -> Unit) {
                 ),
         )
         SettingsSubScreenGroup {
-            Column {
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp).memphisGroup(),
+                verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
+            ) {
                 SliderRow(
                     title = stringResource(Res.string.lyrics_text_size),
                     valueLabel = style.textSizeSp.roundToInt().toString(),
                     value = style.textSizeSp,
                     range = FloatingLyricsTextSizeRange,
-                    isFirst = true,
                 ) { settings.floatingLyricsTextSize = it.roundToInt().toFloat() }
                 SliderRow(
                     title = stringResource(Res.string.floating_lyrics_opacity),
@@ -221,7 +224,6 @@ fun FloatingLyricsScreen(onNavigateBack: () -> Unit) {
                     value = style.offset,
                     range = FloatingLyricsOffsetRange,
                     enabled = style.anchor != FloatingLyricsAnchor.CENTER,
-                    isLast = true,
                 ) { settings.floatingLyricsOffset = it }
             }
         }
@@ -244,7 +246,7 @@ private fun FloatingLyricsPreview(style: FloatingLyricsStyle) {
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .memphisClip(RoundedCornerShape(20.dp))
             .background(Brush.linearGradient(listOf(colors.primaryContainer, colors.tertiaryContainer)))
             .aspectRatio(16f / 9f),
     ) {
@@ -276,34 +278,29 @@ private fun SliderRow(
     range: ClosedFloatingPointRange<Float>,
     description: String? = null,
     enabled: Boolean = true,
-    isFirst: Boolean = false,
-    isLast: Boolean = false,
     onValueChange: (Float) -> Unit,
 ) {
-    Box(Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(segmentedGroupShape(isFirst, isLast, pressed = false))
-                .background(MaterialTheme.colorScheme.surfaceContainer)
-                .padding(16.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                Text(valueLabel, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (description != null) {
-                Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            val state = remember(range) { SliderState(value = value, trackRange = range) }
-            state.value = value
-            Slider(
-                state = state,
-                onValueChange = onValueChange,
-                enabled = enabled,
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = title },
-            )
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .padding(16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Text(valueLabel, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        if (description != null) {
+            Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        val state = remember(range) { SliderState(value = value, trackRange = range) }
+        state.value = value
+        Slider(
+            state = state,
+            onValueChange = onValueChange,
+            enabled = enabled,
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = title },
+        )
     }
 }
 

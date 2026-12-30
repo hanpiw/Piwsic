@@ -20,15 +20,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -66,6 +62,12 @@ import com.metrolist.shared.generated.resources.crash_app_version
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.materialFocusOutline
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.Button
+import com.metrolist.shared.ui.memphis.FilledTonalButton
+import com.metrolist.shared.ui.memphis.MemphisGroupGap
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.memphisGroup
 import com.metrolist.shared.ui.settings.settingsRowContainerColor
 import com.metrolist.shared.ui.tv.PointerSelectionContainer
 import com.metrolist.shared.ui.tv.tvScrollFocus
@@ -105,7 +107,7 @@ internal fun CrashRowGroup(
     modifier: Modifier = Modifier,
 ) {
     if (items.isEmpty()) return
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(modifier.fillMaxWidth().memphisGroup(), verticalArrangement = Arrangement.spacedBy(MemphisGroupGap)) {
         items.forEachIndexed { index, item -> CrashRow(item, isFirst = index == 0, isLast = index == items.lastIndex) }
     }
 }

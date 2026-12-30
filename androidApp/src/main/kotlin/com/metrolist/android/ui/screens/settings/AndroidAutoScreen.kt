@@ -15,15 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -95,6 +92,9 @@ import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.libraryArtwork
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -347,7 +347,7 @@ private fun PinnedPlaylistDialog(
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxWidth().heightIn(max = 440.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         items(playlists, key = { "${it.source}:${it.id}" }) { playlist ->
                             val checked = selected.any { it.source == playlist.source && it.id == playlist.id }
@@ -357,7 +357,6 @@ private fun PinnedPlaylistDialog(
                                     Modifier
                                         .fillMaxWidth()
                                         .tvFocusHighlight(RoundedCornerShape(12.dp))
-                                        .clip(RoundedCornerShape(12.dp))
                                         .clickable(enabled = enabled) { onToggle(playlist) },
                                 shape = RoundedCornerShape(12.dp),
                                 color = if (checked) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,

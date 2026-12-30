@@ -22,8 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -32,7 +30,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -86,6 +83,12 @@ import com.metrolist.shared.generated.resources.switch_youtube_channel
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.CircleShape
+import com.metrolist.shared.ui.memphis.MemphisGroupGap
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.memphisClip
+import com.metrolist.shared.ui.memphis.memphisGroup
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.settings.SettingsNavigationRow
 import com.metrolist.shared.ui.tv.tvRowActions
@@ -454,7 +457,7 @@ private fun AccountMenuGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp), content = content)
+    Column(modifier.fillMaxWidth().memphisGroup(), verticalArrangement = Arrangement.spacedBy(MemphisGroupGap), content = content)
 }
 
 @Composable
@@ -527,7 +530,7 @@ private fun AccountMenuHero(
                     },
             contentAlignment = Alignment.Center,
         ) {
-            Box(Modifier.fillMaxSize().clip(avatarShape).background(colorScheme.primary))
+            Box(Modifier.fillMaxSize().memphisClip(avatarShape, raised = false).background(colorScheme.primary))
             if (isSignedIn && !accountImageUrl.isNullOrBlank()) {
                 AsyncImage(
                     url = accountImageUrl,

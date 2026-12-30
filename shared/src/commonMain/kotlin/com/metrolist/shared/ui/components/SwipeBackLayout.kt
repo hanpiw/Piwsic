@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.memphis.memphisBackdrop
 import com.metrolist.shared.ui.navigation.blockInput
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -252,7 +253,7 @@ fun SwipeBackLayout(
                     .fillMaxSize()
                     .blockInput(animatable.isRunning)
                     .offset { IntOffset(dragOffset.roundToInt(), 0) }
-                    .background(MaterialTheme.colorScheme.surface),
+                    .memphisBackdrop(),
         ) {
             content()
         }

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.carousel.CarouselItemDrawInfo
@@ -53,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.focusOutline
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.theme.contrastRatio
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull

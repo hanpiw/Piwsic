@@ -50,7 +50,6 @@ import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarArrangement
 import androidx.compose.material3.ShortNavigationBarDefaults
 import androidx.compose.material3.ShortNavigationBarItem
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.WideNavigationRailDefaults
 import androidx.compose.material3.WideNavigationRailItem
@@ -90,6 +89,9 @@ import com.metrolist.shared.generated.resources.drag_to_reorder_x
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.MemphisNavigationBar
+import com.metrolist.shared.ui.memphis.MemphisNavigationBarItem
+import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import org.jetbrains.compose.resources.stringResource
@@ -352,7 +354,7 @@ fun <T> AdaptiveNavigationScaffold(
                     navigationSuiteType == NavigationSuiteType.WideNavigationRailCollapsed
             )
     val floatingBar = floatingNavigation && navigationSuiteType.isNavigationBar
-    val slimBar = !floatingBar && navigationSuiteType.isShortNavigationBar
+    val slimBar = !floatingBar && navigationSuiteType.isNavigationBar
     val customNavigation = desktopRail || floatingBar || slimBar
     val density = LocalDensity.current
 
@@ -626,6 +628,7 @@ private fun <T> ColumnScope.SlimNavigationBar(
             containerColor = containerColor,
             itemModifier = itemModifier,
             isCompact = navigationSuiteType == NavigationSuiteType.ShortNavigationBarCompact,
+            showLabels = navigationSuiteType == NavigationSuiteType.NavigationBar,
         )
     }
 }
@@ -639,40 +642,32 @@ private fun <T> SlimNavigationBarContent(
     containerColor: Color,
     itemModifier: @Composable (T) -> Modifier,
     isCompact: Boolean,
+    showLabels: Boolean,
 ) {
-    ShortNavigationBar(
-        modifier =
-            Modifier
-                .background(containerColor)
-                .windowInsetsPadding(ShortNavigationBarDefaults.windowInsets)
-                .height(56.dp),
+    MemphisNavigationBar(
         containerColor = containerColor,
-        windowInsets = WindowInsets(0),
-        arrangement =
-            if (isCompact) {
-                ShortNavigationBarArrangement.EqualWeight
-            } else {
-                ShortNavigationBarArrangement.Centered
-            },
+        windowInsets = ShortNavigationBarDefaults.windowInsets,
+        height = if (showLabels) 80.dp else 56.dp,
+        spread = isCompact || showLabels,
     ) {
         items.forEach { item ->
             val selected = item.key == selectedKey
-            ShortNavigationBarItem(
+            MemphisNavigationBarItem(
                 selected = selected,
                 onClick = { onSelect(item.key) },
                 icon = {
                     Icon(
                         imageVector = if (selected) item.selectedIcon else item.icon,
-                        contentDescription = item.label,
+                        contentDescription = item.label.takeUnless { showLabels },
                     )
                 },
-                label = null,
-                iconPosition =
-                    if (isCompact) {
-                        NavigationItemIconPosition.Top
+                label =
+                    if (showLabels) {
+                        { Text(item.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     } else {
-                        NavigationItemIconPosition.Start
+                        null
                     },
+                spread = isCompact || showLabels,
                 modifier = itemModifier(item.key),
             )
         }

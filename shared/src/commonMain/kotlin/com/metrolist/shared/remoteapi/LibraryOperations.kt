@@ -267,7 +267,7 @@ internal class LibraryOperations(
             if (!repository.canManagePlaylists() || error is CancellationException || error is ApiException) throw error
             Logger.e(REMOTE_API_LOG_TAG, "Changing the library failed", error)
             throw ApiException(
-                if (error is OfflineModeException) "Offline mode is on in Metrolist, so nothing was changed." else NOT_CONFIRMED,
+                if (error is OfflineModeException) "Offline mode is on in Piwsic, so nothing was changed." else NOT_CONFIRMED,
             )
         }
     }

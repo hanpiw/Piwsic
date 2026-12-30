@@ -11,7 +11,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -52,6 +51,7 @@ import com.metrolist.shared.generated.resources.sendspin_show_code
 import com.metrolist.shared.generated.resources.sendspin_show_token
 import com.metrolist.shared.generated.resources.sendspin_speaker_message
 import com.metrolist.shared.generated.resources.sendspin_token
+import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.utils.setText
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource

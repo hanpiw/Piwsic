@@ -48,19 +48,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -202,6 +198,11 @@ import com.metrolist.shared.ui.components.usesAdaptiveMonochromePlayerControls
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.CircleShape
+import com.metrolist.shared.ui.memphis.FilledIconButton
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.ToggleButton
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -516,7 +517,7 @@ internal fun TabletPlayerContent(
                                     },
                                     adjacentArtwork = { url, artworkModifier, songPreview ->
                                         Box(
-                                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                            modifier = Modifier.fillMaxSize().memphisClip(PlayerArtworkShape),
                                         ) {
                                             url?.let {
                                                 AsyncImage(
@@ -541,11 +542,11 @@ internal fun TabletPlayerContent(
                                             modifier =
                                                 Modifier
                                                     .requiredSize(artworkSize)
-                                                    .clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                                    .memphisClip(PlayerArtworkShape),
                                             contentScale = ContentScale.Crop,
                                         )
                                         artworkOverlay(
-                                            Modifier.requiredSize(artworkSize).clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                            Modifier.requiredSize(artworkSize).memphisClip(PlayerArtworkShape),
                                         )
                                     }
                                     if (showVideoSurface || prepareVideoSurface) {
@@ -1527,7 +1528,7 @@ internal fun LandscapePlayerContent(
                                                 } else {
                                                     Modifier
                                                         .fillMaxSize()
-                                                        .clip(RoundedCornerShape(PlayerArtworkCornerRadius))
+                                                        .memphisClip(PlayerArtworkShape)
                                                 },
                                         ) {
                                             url?.let {
@@ -1553,11 +1554,11 @@ internal fun LandscapePlayerContent(
                                             modifier =
                                                 Modifier
                                                     .requiredSize(artworkSize)
-                                                    .clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                                    .memphisClip(PlayerArtworkShape),
                                             contentScale = ContentScale.Crop,
                                         )
                                         artworkOverlay(
-                                            Modifier.requiredSize(artworkSize).clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                            Modifier.requiredSize(artworkSize).memphisClip(PlayerArtworkShape),
                                         )
                                     }
                                     if (showVideoSurface || prepareVideoSurface) {
@@ -1592,7 +1593,7 @@ internal fun LandscapePlayerContent(
                             .weight(1f)
                             .fillMaxHeight()
                             .padding(start = 8.dp, end = horizontalPadding)
-                            .clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                            .memphisClip(PlayerArtworkShape),
                 ) {
                     currentSong?.displayThumbnail?.let { url ->
                         CrossfadeArtwork(

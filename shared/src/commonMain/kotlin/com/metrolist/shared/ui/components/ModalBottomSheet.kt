@@ -22,7 +22,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -56,6 +55,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.bottom_sheet_pane_title
 import com.metrolist.shared.generated.resources.dismiss
 import com.metrolist.shared.generated.resources.expand
+import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.navigation.LocalNavigationContainerState
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.theme.ComponentShapes

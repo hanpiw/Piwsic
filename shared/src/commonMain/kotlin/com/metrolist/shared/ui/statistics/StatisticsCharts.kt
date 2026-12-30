@@ -32,7 +32,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -74,6 +73,7 @@ import com.metrolist.shared.generated.resources.statistics_chart_less
 import com.metrolist.shared.generated.resources.statistics_chart_listens
 import com.metrolist.shared.generated.resources.statistics_chart_more
 import com.metrolist.shared.generated.resources.statistics_chart_range
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.screens.StatisticsPeriod
 import com.metrolist.shared.ui.utils.carouselScroll
 import com.metrolist.shared.utils.isDesktop

@@ -24,17 +24,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -42,7 +36,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
@@ -110,6 +103,13 @@ import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.libraryCover
 import com.metrolist.shared.ui.components.menuAnchorSemantics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.Card
+import com.metrolist.shared.ui.memphis.CircleShape
+import com.metrolist.shared.ui.memphis.DropdownMenuGroup
+import com.metrolist.shared.ui.memphis.ExtendedFloatingActionButton
+import com.metrolist.shared.ui.memphis.FilledTonalIconButton
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.menu.BuiltinPlaylistMenuButton
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -416,7 +416,6 @@ private fun AutoPlaylistCard(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp)
                 .focusOutline(RoundedCornerShape(18.dp))
-                .clip(RoundedCornerShape(18.dp))
                 .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         shape = RoundedCornerShape(18.dp),
@@ -483,7 +482,6 @@ private fun PodcastShowRow(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp)
                 .focusOutline(RoundedCornerShape(18.dp))
-                .clip(RoundedCornerShape(18.dp))
                 .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
@@ -526,7 +524,6 @@ private fun PodcastLibraryChannelRow(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp)
                 .focusOutline(RoundedCornerShape(18.dp))
-                .clip(RoundedCornerShape(18.dp))
                 .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
@@ -717,7 +714,6 @@ private fun PodcastLibraryEpisodeRow(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp)
                 .focusOutline(RoundedCornerShape(18.dp))
-                .clip(RoundedCornerShape(18.dp))
                 .tvRowActions()
                 .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),

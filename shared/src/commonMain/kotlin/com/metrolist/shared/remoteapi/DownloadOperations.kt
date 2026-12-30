@@ -114,7 +114,7 @@ internal class DownloadOperations(
         val wanted = videoIds.filterNot { it in present }
         val songs = database.songsForVideoIds(repository, wanted).filterNot { it.isLocal || it.isUnavailable }
         if (songs.isNotEmpty() && !downloads.start(songs)) {
-            throw ApiException("The downloads could not start. Open Metrolist and try again.")
+            throw ApiException("The downloads could not start. Open Piwsic and try again.")
         }
         return buildJsonObject {
             put("queued_songs", songs.size)

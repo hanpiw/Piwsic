@@ -18,7 +18,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -72,6 +71,7 @@ import com.metrolist.shared.ui.crash.CrashUpdateActions
 import com.metrolist.shared.ui.crash.CrashUpload
 import com.metrolist.shared.ui.crash.CrashUploadActions
 import com.metrolist.shared.ui.crash.crashColorScheme
+import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.theme.orIfIllegible
 import com.metrolist.shared.ui.theme.themeColorScheme
 import kotlinx.coroutines.CancellationException

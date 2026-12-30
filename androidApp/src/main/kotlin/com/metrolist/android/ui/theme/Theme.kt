@@ -39,6 +39,8 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.FocusOutlineProvider
 import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
+import com.metrolist.shared.ui.memphis.MemphisAccentsProvider
+import com.metrolist.shared.ui.memphis.memphisColorScheme
 import com.metrolist.shared.ui.theme.DefaultThemeColor
 import com.metrolist.shared.ui.theme.LocalPlayerDarkThemeColorScheme
 import com.metrolist.shared.ui.theme.MetrolistShapes
@@ -94,8 +96,10 @@ fun MetrolistTheme(
             motionScheme = motionScheme,
         ) {
             CompositionLocalProvider(LocalIsTv provides isTv) {
-                MetrolistHapticsProvider {
-                    FocusOutlineProvider(enabled = isTv, content = content)
+                MemphisAccentsProvider(colorScheme) {
+                    MetrolistHapticsProvider {
+                        FocusOutlineProvider(enabled = isTv, content = content)
+                    }
                 }
             }
         }
@@ -109,6 +113,7 @@ private fun rememberAppColorScheme(
     themeColorFromArtwork: Boolean,
     dynamicColor: Boolean,
 ): ColorScheme {
+    memphisColorScheme(darkTheme)?.let { return it }
     val context = LocalContext.current
     val contrast = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) rememberSystemContrast(context) else 0f
     if (!dynamicColor || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {

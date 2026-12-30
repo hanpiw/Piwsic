@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.carousel.CarouselDefaults
 import androidx.compose.material3.carousel.CarouselState
@@ -29,6 +28,7 @@ import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.tv.tvCarouselItem
 import com.metrolist.shared.ui.utils.carouselScroll
 import com.metrolist.shared.ui.utils.rememberGalleryFlingBehavior

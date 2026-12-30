@@ -76,22 +76,17 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -280,6 +275,12 @@ import com.metrolist.shared.ui.components.usesAdaptiveMonochromePlayerControls
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.CircleShape
+import com.metrolist.shared.ui.memphis.FilledIconButton
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.ToggleButton
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.settings.SettingsPageId
 import com.metrolist.shared.ui.theme.ComponentShapes
@@ -2924,7 +2925,7 @@ fun PlayerScreen(
                                                                 } else {
                                                                     Modifier
                                                                         .aspectRatio(1f)
-                                                                        .clip(albumArtShape)
+                                                                        .memphisClip(albumArtShape)
                                                                 },
                                                         ) {
                                                             url?.let {
@@ -2965,7 +2966,7 @@ fun PlayerScreen(
                                                                             boundsTransform = albumArtBoundsTransform,
                                                                             clipInOverlayDuringTransition = OverlayClip(albumArtShape),
                                                                         ).aspectRatio(1f)
-                                                                        .clip(albumArtShape),
+                                                                        .memphisClip(albumArtShape),
                                                             ) {
                                                                 CrossfadeArtwork(
                                                                     animate = LocalPlayerContentActive.current,
@@ -3077,7 +3078,7 @@ fun PlayerScreen(
                                                         modifier =
                                                             Modifier
                                                                 .size(48.dp)
-                                                                .clip(smallAlbumArtShape)
+                                                                .memphisClip(smallAlbumArtShape, raised = false)
                                                                 .then(smallCoverModifier),
                                                         contentScale = ContentScale.Crop,
                                                     )
@@ -3098,7 +3099,7 @@ fun PlayerScreen(
                                                                                 smallAlbumArtShape,
                                                                             ),
                                                                     ).size(48.dp)
-                                                                    .clip(smallAlbumArtShape)
+                                                                    .memphisClip(smallAlbumArtShape, raised = false)
                                                                     .then(smallCoverModifier),
                                                         ) {
                                                             CrossfadeArtwork(
@@ -3812,4 +3813,4 @@ private val MinPortraitPlayerHeight = 420.dp
 private val ArtworkBesideTitleMaxHeight = 600.dp
 
 // Matches ComponentShapes.BottomSheetShape, which TopRoundedSurfaceShape draws without a path clip.
-private val QueueSheetCornerRadius = 32.dp
+private val QueueSheetCornerRadius = 0.dp

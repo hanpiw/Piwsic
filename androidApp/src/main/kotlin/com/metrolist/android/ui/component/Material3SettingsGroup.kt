@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
@@ -60,6 +59,9 @@ import com.metrolist.shared.generated.resources.update_available_title
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
+import com.metrolist.shared.ui.memphis.MemphisGroupGap
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.memphisGroup
 import com.metrolist.shared.ui.settings.settingsRowContainerColor
 import com.metrolist.shared.ui.utils.segmentedGroupShape
 import org.jetbrains.compose.resources.stringResource
@@ -99,8 +101,8 @@ fun Material3SettingsGroup(
         ) { currentItems ->
             if (currentItems.isNotEmpty()) {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPadding).memphisGroup(),
+                    verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
                 ) {
                     currentItems.forEachIndexed { index, item ->
                         AnimatedVisibility(
@@ -112,7 +114,6 @@ fun Material3SettingsGroup(
                                 item = item,
                                 isFirst = index == 0,
                                 isLast = index == currentItems.lastIndex,
-                                horizontalPadding = horizontalPadding,
                             )
                         }
                     }
@@ -128,7 +129,6 @@ private fun Material3SettingsItemRow(
     item: Material3SettingsItem,
     isFirst: Boolean = false,
     isLast: Boolean = false,
-    horizontalPadding: Dp = 16.dp,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -152,7 +152,6 @@ private fun Material3SettingsItemRow(
             item.modifier
                 .fillMaxWidth()
                 .bringIntoViewRequester(bringIntoViewRequester)
-                .padding(horizontal = horizontalPadding)
                 .clip(shape)
                 .background(color = backgroundColor)
                 .focusOutline(shape)

@@ -39,6 +39,9 @@ object QuickFontManager {
     const val COMIC_NEUE_ID = "comic_neue"
     const val ATKINSON_HYPERLEGIBLE_NEXT_ID = "atkinson_hyperlegible_next"
     const val SYSTEM_ID = "SYSTEM"
+
+    /** Piwsic's own pairing: Lilita One for titles over the system font for text. */
+    const val PIWSIC_ID = "PIWSIC"
     const val CUSTOM_ID = "CUSTOM"
 
     private const val FONT_DIRECTORY = "fonts"

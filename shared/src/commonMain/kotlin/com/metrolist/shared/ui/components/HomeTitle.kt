@@ -5,7 +5,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.TextAutoSize
@@ -25,7 +24,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -113,10 +111,8 @@ fun HomeTitle(
             season,
             Modifier
                 // The snow and fireworks reach past the logo.
-                .padding(end = if (season == null) 0.dp else 8.dp)
-                // The artwork has empty margins, so this lines the glyph up with the content below.
-                .offset(x = (-4).dp)
-                .size(32.dp)
+                .padding(end = if (season == null) 4.dp else 16.dp)
+                .size(36.dp)
                 .then(if (showName) Modifier else Modifier.semantics { contentDescription = appName }),
         )
         if (showName) {
@@ -140,7 +136,6 @@ private fun SeasonalLogo(
 ) {
     val logo = painterResource(Res.drawable.logo_foreground)
     val colorScheme = MaterialTheme.colorScheme
-    val tint = colorScheme.primary
     val onDark = LocalContentColor.current.luminance() > 0.5f
     val snow = if (onDark) LightIce else DarkIce
     val sparks = listOf(colorScheme.primary, colorScheme.tertiary, if (onDark) LightGold else DarkGold)
@@ -161,7 +156,7 @@ private fun SeasonalLogo(
             HolidaySeason.NEW_YEAR -> drawFireworks(progress.value, sparks)
             null -> Unit
         }
-        with(logo) { draw(size, colorFilter = ColorFilter.tint(tint)) }
+        with(logo) { draw(size) }
         if (season == HolidaySeason.CHRISTMAS) drawHat(hat)
     }
 }

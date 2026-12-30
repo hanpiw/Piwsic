@@ -84,7 +84,7 @@ class RemoteApi(
                 ),
                 ApiOperation(
                     name = "list_playlists",
-                    description = "List the playlists in the Metrolist library with their IDs and song counts.",
+                    description = "List the playlists in the Piwsic library with their IDs and song counts.",
                     inputSchema = objectSchema {},
                     effect = ApiEffect.READS,
                     handler = { listPlaylists() },
@@ -376,7 +376,7 @@ class RemoteApi(
             Logger.e(REMOTE_API_LOG_TAG, "Editing a synced playlist failed", error)
             throw ApiException(
                 when (error) {
-                    is OfflineModeException -> "Offline mode is on in Metrolist, so the synced playlist was not changed."
+                    is OfflineModeException -> "Offline mode is on in Piwsic, so the synced playlist was not changed."
                     is PlaylistNotFoundException -> "YouTube Music no longer has this playlist, so it was removed from the library."
                     is PlaylistRemovalFailedException -> "The YouTube Music account does not own this playlist, so it was not deleted."
                     else -> "YouTube Music did not confirm the change. Try again."

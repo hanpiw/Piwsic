@@ -19,7 +19,6 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -47,6 +46,7 @@ import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.ModalSheetState
 import com.metrolist.shared.ui.components.SheetHeader
 import com.metrolist.shared.ui.components.rememberModalSheetState
+import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.android.ui.component.DensityAwareDialog as Dialog
 

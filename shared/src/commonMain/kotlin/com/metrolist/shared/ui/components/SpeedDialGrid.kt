@@ -38,7 +38,6 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.GenericShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
@@ -119,6 +118,8 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.menu.onSecondaryClick
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -495,7 +496,7 @@ fun SpeedDialGridItem(
             modifier
                 .navigationPopupSource(shape)
                 .graphicsLayer { alpha = if (enabled) 1f else 0.38f }
-                .clip(shape)
+                .memphisClip(artworkShape)
                 .focusedItemBorder(shape)
                 .onPreviewKeyEvent { event ->
                     if (enabled && event.type == KeyEventType.KeyDown &&
@@ -593,7 +594,7 @@ fun SpeedDialGridItem(
     }
 }
 
-private val DiceCornerRadius = 12.dp
+private val DiceCornerRadius = 0.dp
 private val DiceRestingShape = RoundedCornerShape(DiceCornerRadius)
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -637,7 +638,7 @@ private fun Dice(
             modifier
                 .then(if (morphing) Modifier.onSizeChanged { diceWidthPx = it.width } else Modifier)
                 .navigationPopupSource(shape)
-                .clip(shape)
+                .memphisClip(shape)
                 .background(MaterialTheme.colorScheme.secondaryContainer)
                 .focusedItemBorder(shape)
                 .onPreviewKeyEvent { event ->

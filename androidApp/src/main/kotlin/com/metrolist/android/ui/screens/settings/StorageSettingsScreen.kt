@@ -27,7 +27,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -119,6 +118,9 @@ import com.metrolist.shared.storage.songCacheLimitIndex
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.MemphisGroupGap
+import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.memphisGroup
 import com.metrolist.shared.ui.settings.StorageConfirmationDialog
 import com.metrolist.shared.ui.settings.StorageSliderRow
 import com.metrolist.shared.ui.settings.StorageSummary
@@ -638,8 +640,9 @@ fun StorageSettingsScreen(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp),
+                        .padding(horizontal = 16.dp)
+                        .memphisGroup(),
+                verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
             ) {
                 CacheInfoCard(
                     icon = MetrolistIcons.Outlined.Download,
@@ -681,7 +684,8 @@ fun StorageSettingsScreen(
                 title = stringResource(Res.string.downloads),
             ) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp).memphisGroup(),
+                    verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
                 ) {
                     SettingsSubScreenItemRow(
                         item =
@@ -795,7 +799,8 @@ fun StorageSettingsScreen(
                 title = stringResource(Res.string.music_video_quality),
             ) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp).memphisGroup(),
+                    verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
                 ) {
                     SettingsSubScreenItemRow(
                         item =
@@ -837,7 +842,8 @@ fun StorageSettingsScreen(
                 val songCacheValues = SongCacheLimitsMb
 
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp).memphisGroup(),
+                    verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
                 ) {
                     CacheSliderCard(
                         revision = cacheSliderRevision,
@@ -927,7 +933,8 @@ fun StorageSettingsScreen(
                 val imageCacheValues = remember(maxImageCacheSize) { imageCacheLimitOptions(maxImageCacheSize) }
 
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp).memphisGroup(),
+                    verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
                 ) {
                     key(imageCacheValues) {
                         CacheSliderCard(
@@ -978,7 +985,8 @@ fun StorageSettingsScreen(
                     }
 
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp).memphisGroup(),
+                    verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
                 ) {
                     CacheSliderCard(
                         revision = cacheSliderRevision,
@@ -1054,7 +1062,5 @@ private fun CacheSliderCard(
     isFirst: Boolean = false,
     isLast: Boolean = false,
 ) {
-    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        StorageSliderRow(title, subtitle, value, onValueChangeFinished, steps, revision, enabled, isFirst, isLast)
-    }
+    StorageSliderRow(title, subtitle, value, onValueChangeFinished, steps, revision, enabled, isFirst, isLast)
 }

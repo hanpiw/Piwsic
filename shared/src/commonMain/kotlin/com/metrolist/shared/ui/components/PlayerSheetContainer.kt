@@ -3,9 +3,8 @@ package com.metrolist.shared.ui.components
 import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -33,6 +32,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.ui.design.expressive.theme.ExpressiveMiniPlayerShape
+import com.metrolist.shared.ui.memphis.Memphis
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.ink
 import com.metrolist.shared.ui.utils.CONTENT_BACKDROP_TINT_ALPHA
 import com.metrolist.shared.ui.utils.ContentBackdrop
 import com.metrolist.shared.ui.utils.LocalContentBackdrop
@@ -84,11 +87,11 @@ fun PlayerSheetSurface(
 ) {
     val container = LocalPlayerSheetContainer.current
     val backdrop = LocalContentBackdrop.current
-    // A shadow would show through the translucent container.
-    val visibleElevation = if (backdrop == null) elevation else 0.dp
+    val ink = MaterialTheme.colorScheme.ink
     val style =
-        remember(color, cornerRadius, expressive, visibleElevation, border, backdrop) {
-            PlayerSheetContainerStyle(color, cornerRadius, expressive, visibleElevation, border, backdrop)
+        remember(color, ink, backdrop) {
+            // A sharp, outlined box in every mini player style; the sheet draws its hard shadow.
+            PlayerSheetContainerStyle(color, 0.dp, expressive = false, 0.dp, BorderStroke(Memphis.Outline, ink), backdrop)
         }
     SideEffect { container?.style = style }
     val shape = remember(style) { style.shape(0f) }
@@ -109,15 +112,11 @@ fun PlayerSheetSurface(
             },
         )
     val surfaceColor = if (container == null && backdrop == null) color else Color.Transparent
-    val surfaceElevation = if (container == null) visibleElevation else 0.dp
-    val surfaceBorder = if (container == null) border else null
     if (onClick == null) {
         Surface(
             modifier = surfaceModifier,
             shape = shape,
             color = surfaceColor,
-            shadowElevation = surfaceElevation,
-            border = surfaceBorder,
             content = content,
         )
     } else {
@@ -126,8 +125,6 @@ fun PlayerSheetSurface(
             modifier = surfaceModifier,
             shape = shape,
             color = surfaceColor,
-            shadowElevation = surfaceElevation,
-            border = surfaceBorder,
             content = content,
         )
     }

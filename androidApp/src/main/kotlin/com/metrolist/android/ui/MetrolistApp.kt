@@ -53,7 +53,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.systemGestureExclusion
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -61,11 +60,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -338,6 +334,11 @@ import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.listentogether.ListenTogetherGlobalEvents
+import com.metrolist.shared.ui.memphis.Button
+import com.metrolist.shared.ui.memphis.Scaffold
+import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.TopAppBar
+import com.metrolist.shared.ui.memphis.memphisBackdrop
 import com.metrolist.shared.ui.menu.ContentUndoHintsSnackbar
 import com.metrolist.shared.ui.menu.HiddenHomeItemsSnackbar
 import com.metrolist.shared.ui.menu.LocalContextMenuAnchor
@@ -1756,6 +1757,7 @@ fun MetrolistApp(
                                         },
                                         modifier =
                                             Modifier
+                                                .memphisBackdrop(if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface)
                                                 .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection),
                                     ) { _ ->
                                         // Top-level tabs apply tabContentTopPadding() directly; consuming scaffoldPadding strips

@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -40,9 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -68,6 +65,11 @@ import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.CollapsingTopAppBar
 import com.metrolist.shared.ui.components.singleLineMarquee
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.MemphisGroupGap
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Scaffold
+import com.metrolist.shared.ui.memphis.TopAppBar
+import com.metrolist.shared.ui.memphis.memphisGroup
 import com.metrolist.shared.ui.settings.LocalSettingsPageHasTopBar
 import com.metrolist.shared.ui.settings.rememberSettingsPageScrollBehavior
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -216,8 +218,8 @@ fun SettingsSubScreenGroup(
     ) {
         if (items.isNotEmpty()) {
             Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).memphisGroup(),
+                verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
             ) {
                 items.forEachIndexed { index, item ->
                     SettingsSubScreenItemRow(
@@ -258,7 +260,6 @@ internal fun SettingsSubScreenItemRow(
                 Modifier
                     .fillMaxWidth()
                     .focusProperties { canFocus = item.enabled && item.onClick != null }
-                    .padding(horizontal = 16.dp)
                     .clip(shape)
                     .background(
                         color = backgroundColor,

@@ -40,6 +40,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.CornerRadius
@@ -73,6 +74,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import com.metrolist.shared.ui.memphis.LocalMemphisAccents
+import com.metrolist.shared.ui.memphis.Memphis
 import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import com.metrolist.shared.ui.player.LocalPlayerArtworkHandoff
 import com.metrolist.shared.ui.player.PlayerArtworkHandoff
@@ -85,6 +88,7 @@ import kotlin.math.abs
 import kotlin.math.pow
 
 private const val BACKDROP_MAX_PROGRESS = 0.2f
+private const val SHADOW_MAX_PROGRESS = 0.15f
 
 private object HiddenSheetContentShape : Shape {
     override fun createOutline(
@@ -356,11 +360,21 @@ fun BottomSheet(
                     ).createOutline(size, layoutDirection, density)
             }
         }
+    val hardShadow = LocalMemphisAccents.current.colors.last()
     Box(
         modifier =
             modifier
                 .fillMaxSize()
-                .graphicsLayer {
+                .drawBehind {
+                    // The sheet clips itself, so its shadow is drawn from outside and fades early in the expansion.
+                    val bounds = container?.bounds ?: return@drawBehind
+                    val progress = state.progress.coerceIn(0f, 1f)
+                    if (container.style == null || state.isDismissed || progress >= SHADOW_MAX_PROGRESS) return@drawBehind
+                    val offset = Memphis.ShadowOffset.toPx()
+                    val y = (state.expandedBound - state.value).toPx().coerceAtLeast(0f)
+                    val rect = playerSheetBounds(bounds, size, progress).translate(offset, y + offset)
+                    drawRect(hardShadow, rect.topLeft, rect.size, alpha = 1f - progress / SHADOW_MAX_PROGRESS)
+                }.graphicsLayer {
                     val y =
                         (state.expandedBound - state.value)
                             .toPx()

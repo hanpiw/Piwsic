@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -81,6 +80,7 @@ import com.metrolist.shared.ui.components.lyrics.words.measureSyllableRomanizati
 import com.metrolist.shared.ui.components.lyrics.words.rememberFormattedMainText
 import com.metrolist.shared.ui.components.lyrics.words.romanizedSyllableText
 import com.metrolist.shared.ui.components.lyrics.words.withLyricsMotion
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.max

@@ -10,7 +10,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,6 +23,7 @@ import com.metrolist.shared.generated.resources.device_connect_direct_address
 import com.metrolist.shared.generated.resources.device_connect_direct_failed
 import com.metrolist.shared.generated.resources.device_connect_direct_hint
 import com.metrolist.shared.generated.resources.device_connect_direct_title
+import com.metrolist.shared.ui.memphis.TextButton
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

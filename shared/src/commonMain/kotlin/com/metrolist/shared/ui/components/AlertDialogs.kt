@@ -1,7 +1,7 @@
 package com.metrolist.shared.ui.components
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -10,6 +10,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.DialogProperties
+import com.metrolist.shared.ui.memphis.CircleShape
+import com.metrolist.shared.ui.memphis.Memphis
+import com.metrolist.shared.ui.memphis.memphisBox
 import com.metrolist.shared.ui.theme.currentAppearanceLocals
 import androidx.compose.material3.AlertDialog as MaterialAlertDialog
 import androidx.compose.material3.BasicAlertDialog as MaterialBasicAlertDialog
@@ -64,7 +67,8 @@ fun AlertDialog(
     MaterialAlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = action(confirmButton),
-        modifier = modifier.popupMotion(),
+        // The padding keeps the hard shadow inside the dialog window.
+        modifier = modifier.popupMotion().padding(Memphis.ShadowOffset).memphisBox(containerColor),
         dismissButton = dismissButton?.let(action),
         icon = icon?.let(scaled),
         title = title?.let(scaled),

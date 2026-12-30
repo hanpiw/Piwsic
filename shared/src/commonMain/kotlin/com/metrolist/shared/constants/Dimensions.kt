@@ -48,7 +48,7 @@ val GridTileSpacing = 6.dp
 
 val CarouselItemSize = 115.dp
 val CarouselItemSpacing = 5.dp
-val CarouselItemCornerRadius = 12.dp
+val CarouselItemCornerRadius = 0.dp
 
 val GridRowSpacing = 12.dp
 
@@ -65,7 +65,7 @@ fun gridCaptionHeight(largeText: Boolean): Dp =
         4.dp + titleStyle.lineHeight.toDp() + subtitleLineHeight.toDp() + GridCaptionSafeSpace
     }
 
-val ThumbnailCornerRadius = 4.dp
+val ThumbnailCornerRadius = 0.dp
 
 val WideNavigationRailExpandedWidth = 220.dp
 val WideNavigationRailCollapsedWidth = 96.dp

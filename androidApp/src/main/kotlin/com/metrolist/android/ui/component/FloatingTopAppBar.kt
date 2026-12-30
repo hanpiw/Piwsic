@@ -19,22 +19,22 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.memphis.CircleShape
+import com.metrolist.shared.ui.memphis.FilledTonalIconButton
+import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.memphisBox
 
 private val FloatingBarElementSize = 48.dp
 private val FloatingBarElementShadow = 4.dp
@@ -44,8 +44,8 @@ private val FloatingBarElementShadow = 4.dp
 fun Modifier.floatingBarCircle(): Modifier =
     this
         .size(FloatingBarElementSize)
-        .shadow(FloatingBarElementShadow, CircleShape)
-        .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
+        .memphisBox(MaterialTheme.colorScheme.surfaceContainerHigh)
+        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
 
 /**
  * Icon button used by the top bar. Renders as a plain [IconButton] in the classic top bar,
@@ -61,10 +61,7 @@ fun TopBarIconButton(
     if (floating) {
         FilledTonalIconButton(
             onClick = onClick,
-            modifier =
-                modifier
-                    .size(FloatingBarElementSize)
-                    .shadow(FloatingBarElementShadow, CircleShape),
+            modifier = modifier.size(FloatingBarElementSize),
             shape = CircleShape,
             colors =
                 IconButtonDefaults.filledTonalIconButtonColors(

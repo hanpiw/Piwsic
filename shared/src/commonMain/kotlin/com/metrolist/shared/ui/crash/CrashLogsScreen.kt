@@ -28,11 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -45,6 +41,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalClipboard
@@ -70,6 +67,11 @@ import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollapsingTopAppBar
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.Scaffold
+import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.TopAppBar
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.setText
@@ -229,30 +231,32 @@ private fun CrashLogList(
         modifier = modifier,
         state = listState,
         contentPadding = contentPadding,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         versions.forEachIndexed { group, (version, entries) ->
             item(key = "version-$version") {
                 CrashHeading(version, Modifier.padding(top = if (group == 0) 0.dp else 16.dp, bottom = 8.dp))
             }
             itemsIndexed(entries, key = { _, report -> report.id }) { index, report ->
-                CrashRow(
-                    CrashRowItem(
-                        title = remember(report) { report.summary().error },
-                        description = crashTimeLabel(report.timestamp),
-                        tone = if (report.id == selectedId) CrashRowTone.HIGHLIGHT else CrashRowTone.NEUTRAL,
-                        singleLine = true,
-                        trailing =
-                            if (selectedId == null) {
-                                { Icon(MetrolistIcons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-                            } else {
-                                null
-                            },
-                        onClick = { onSelect(report) },
-                    ),
-                    isFirst = index == 0,
-                    isLast = index == entries.lastIndex,
-                )
+                Box(Modifier.memphisClip(RectangleShape)) {
+                    CrashRow(
+                        CrashRowItem(
+                            title = remember(report) { report.summary().error },
+                            description = crashTimeLabel(report.timestamp),
+                            tone = if (report.id == selectedId) CrashRowTone.HIGHLIGHT else CrashRowTone.NEUTRAL,
+                            singleLine = true,
+                            trailing =
+                                if (selectedId == null) {
+                                    { Icon(MetrolistIcons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                } else {
+                                    null
+                                },
+                            onClick = { onSelect(report) },
+                        ),
+                        isFirst = index == 0,
+                        isLast = index == entries.lastIndex,
+                    )
+                }
             }
         }
     }

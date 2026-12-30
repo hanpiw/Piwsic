@@ -2,7 +2,6 @@ package com.metrolist.shared.ui.crash
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +14,7 @@ import com.metrolist.shared.generated.resources.crash_screenshot_description
 import com.metrolist.shared.generated.resources.crash_screenshot_title
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
+import com.metrolist.shared.ui.memphis.TextButton
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

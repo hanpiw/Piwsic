@@ -55,6 +55,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 SettingsPageId.APPEARANCE to "theme" -> {
                     listOf(
                         "themeMode",
+                        "memphisColors",
                         "matugen",
                         "materialYou",
                         "themeColor",
@@ -175,7 +176,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 }
 
                 SettingsPageId.FONTS to "fonts" -> {
-                    listOf("importFont", "resetFont")
+                    listOf("piwsicFont", "importFont", "resetFont")
                 }
 
                 SettingsPageId.PLAYER_STYLE to "layout" -> {

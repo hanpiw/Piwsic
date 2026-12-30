@@ -36,6 +36,10 @@ import com.materialkolor.score.Score
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemePaletteStyle
 import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
+import com.metrolist.shared.ui.memphis.MemphisAccentsProvider
+import com.metrolist.shared.ui.memphis.memphisColorScheme
+import com.metrolist.shared.ui.memphis.memphisDisplayFont
+import com.metrolist.shared.ui.memphis.withDisplayFont
 import com.metrolist.shared.ui.settings.IosAppearanceProvider
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.utils.artworkColors
@@ -98,9 +102,11 @@ fun MetrolistTheme(
     playerDarkColorScheme: ColorScheme? = null,
     content: @Composable () -> Unit,
 ) {
-    val baseColorScheme = colorScheme ?: rememberDynamicColorScheme(seedColor, darkTheme, seedFromArtwork)
+    val baseColorScheme =
+        memphisColorScheme(darkTheme) ?: colorScheme ?: rememberDynamicColorScheme(seedColor, darkTheme, seedFromArtwork)
     val darkPlayerColorScheme =
-        playerDarkColorScheme
+        memphisColorScheme(darkTheme = true)
+            ?: playerDarkColorScheme
             ?: if (darkTheme && colorScheme == null) baseColorScheme else rememberDynamicColorScheme(seedColor, true, seedFromArtwork)
 
     val colorScheme =
@@ -119,10 +125,10 @@ fun MetrolistTheme(
         IosAppearanceProvider {
             MaterialExpressiveTheme(
                 colorScheme = animatedColorScheme,
-                typography = MetrolistTypography(),
+                typography = MetrolistTypography().withDisplayFont(memphisDisplayFont()),
                 shapes = MetrolistShapes,
                 motionScheme = motionScheme,
-                content = { MetrolistHapticsProvider(content) },
+                content = { MemphisAccentsProvider(colorScheme) { MetrolistHapticsProvider(content) } },
             )
         }
     }

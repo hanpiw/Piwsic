@@ -18,6 +18,7 @@ import com.metrolist.android.ui.theme.systemDynamicColorScheme
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemeMode
 import com.metrolist.shared.settings.ThemePaletteStyle
+import com.metrolist.shared.ui.memphis.memphisColorScheme
 import com.metrolist.shared.ui.theme.orIfIllegible
 import com.metrolist.shared.ui.theme.pureBlack
 import com.metrolist.shared.ui.theme.resolveThemeSeedColor
@@ -72,7 +73,7 @@ internal fun resolveWidgetColorSchemes(
 
     fun buildScheme(isDark: Boolean): ColorScheme {
         val base =
-            when {
+            memphisColorScheme(isDark) ?: when {
                 effectiveArtworkSeed != null -> {
                     themeColorScheme(
                         seedColor = effectiveArtworkSeed,

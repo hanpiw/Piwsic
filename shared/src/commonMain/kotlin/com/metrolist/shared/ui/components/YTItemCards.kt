@@ -31,14 +31,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.carousel.CarouselItemDrawInfo
 import androidx.compose.runtime.Composable
@@ -55,6 +53,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -125,6 +124,10 @@ import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.memphisBox
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.menu.artworkMenuActions
 import com.metrolist.shared.ui.menu.onSecondaryClick
 import com.metrolist.shared.ui.navigation.AlbumArtworkSource
@@ -351,9 +354,10 @@ fun SongListItem(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .alpha(if (enabled) 1f else 0.38f)
-                .clip(if (isCurrent) CircleShape else gridCellShape())
+                .then(if (isCurrent) Modifier.memphisBox(colors.container) else Modifier)
+                .clip(gridCellShape())
                 .background(colors.container)
-                .focusOutline(if (isCurrent) CircleShape else gridCellShape())
+                .focusOutline(gridCellShape())
                 .currentSongSemantics(isCurrent, isPlaying)
                 .tvRowActions()
                 .combinedClickable(
@@ -409,7 +413,7 @@ fun SongListItem(
                     Modifier
                         .squareArtworkSlot(if (numberedArtwork) 36.dp else 48.dp, if (isCurrent) 1f else song.previewAspectRatio)
                         .then(if (hasRotation) Modifier.turn { artworkRotation.value } else Modifier)
-                        .clip(artworkShape)
+                        .memphisClip(artworkShape, raised = false)
                         .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
@@ -561,7 +565,7 @@ fun YTGridItem(
                 fontWeight = FontWeight.Medium,
             )
         }
-    val artworkCornerRadius = if (carouselItemDrawInfo == null) 12.dp else CarouselItemCornerRadius
+    val artworkCornerRadius = CarouselItemCornerRadius
     val inset = if (carouselItemDrawInfo == null) gridCellInset() else 0.dp
     val artworkSize = (imageSize - inset * 2).coerceAtLeast(0.dp)
     val cellShape = gridCellShape()
@@ -615,12 +619,11 @@ fun YTGridItem(
                 modifier =
                     (pageArtwork?.modifier(artworkCornerRadius, carouselItemDrawInfo, includePageSource = false) ?: Modifier)
                         .then(imageModifier)
-                        .clipToBounds()
                         .then(
                             if (pageArtwork == null && (item !is ArtistItem || carouselItemDrawInfo == null)) {
-                                Modifier.clip(shape)
+                                Modifier.memphisClip(shape)
                             } else {
-                                Modifier
+                                Modifier.memphisClip(RectangleShape)
                             },
                         ).background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,
@@ -859,9 +862,10 @@ fun YTListItem(
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .alpha(if (itemEnabled) 1f else 0.38f)
-                .clip(if (currentSong) CircleShape else gridCellShape())
+                .then(if (currentSong) Modifier.memphisBox(colors.container) else Modifier)
+                .clip(gridCellShape())
                 .background(colors.container)
-                .focusOutline(if (currentSong) CircleShape else gridCellShape())
+                .focusOutline(gridCellShape())
                 .currentSongSemantics(currentSong, isPlaying)
                 .then(if (pageArtwork != null) Modifier.navigationPageSource(pageArtwork.token) else Modifier)
                 .tvRowActions()
@@ -894,7 +898,7 @@ fun YTListItem(
                     .then(pageArtwork?.modifier(12.dp, includePageSource = false) ?: Modifier)
                     .squareArtworkSlot(48.dp, if (currentSong) 1f else item.thumbnailAspectRatio)
                     .then(if (hasRotation) Modifier.turn { artworkRotation.value } else Modifier)
-                    .clip(shape)
+                    .memphisClip(shape, raised = false)
                     .background(MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center,
         ) {
@@ -1176,7 +1180,7 @@ fun GridCard(
                 cover = cover,
                 localArtwork = localArtwork,
                 iconSize = 56.dp,
-                cornerRadius = 12.dp,
+                raised = true,
                 shape = artistId?.let { artistArtworkShape(it) } ?: RoundedCornerShape(12.dp),
                 iconModifier = iconModifier,
                 overlay = artworkOverlay,
@@ -1240,7 +1244,7 @@ fun ListCard(
             iconSize = 24.dp,
             cover = cover,
             localArtwork = localArtwork,
-            cornerRadius = ThumbnailCornerRadius,
+            raised = false,
             shape = artistId?.let { artistArtworkShape(it) } ?: gridCellShape(),
             iconModifier = iconModifier,
             overlay = artworkOverlay,
@@ -1293,8 +1297,8 @@ fun Artwork(
     icon: ImageVector?,
     modifier: Modifier,
     iconSize: Dp,
-    cornerRadius: Dp,
-    shape: Shape = RoundedCornerShape(cornerRadius),
+    raised: Boolean,
+    shape: Shape,
     iconModifier: Modifier = Modifier,
     cover: DrawableResource? = null,
     localArtwork: List<String>? = null,
@@ -1312,7 +1316,7 @@ fun Artwork(
                 Modifier
                     .fillMaxSize()
                     .then(if (hasRotation) Modifier.turn { artworkRotation.value } else Modifier)
-                    .clip(artworkShape)
+                    .memphisClip(artworkShape, raised = raised)
                     .background(MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center,
         ) {

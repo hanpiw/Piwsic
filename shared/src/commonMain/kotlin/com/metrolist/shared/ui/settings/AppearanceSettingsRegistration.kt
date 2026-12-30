@@ -18,6 +18,8 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.generated.resources.memphis_colors
+import com.metrolist.shared.generated.resources.memphis_colors_description
 import com.metrolist.shared.settings.AndroidRefreshRateMode
 import com.metrolist.shared.settings.AnimatedCoverResolution
 import com.metrolist.shared.settings.AppLayout
@@ -134,7 +136,13 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(
                     checked = settings.matugenTheme,
                 ) { settings.matugenTheme = it }
             }
-            val matugenActive = host.platform == SettingsPlatform.DESKTOP && settings.matugenTheme
+            switch(
+                id = "memphisColors",
+                title = stringResource(Res.string.memphis_colors),
+                description = stringResource(Res.string.memphis_colors_description),
+                checked = settings.memphisColors,
+            ) { settings.memphisColors = it }
+            val matugenActive = settings.memphisColors || (host.platform == SettingsPlatform.DESKTOP && settings.matugenTheme)
             switch(
                 id = "materialYou",
                 title = stringResource(Res.string.material_you),

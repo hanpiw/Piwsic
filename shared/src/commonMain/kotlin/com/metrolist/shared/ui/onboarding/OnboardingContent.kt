@@ -11,8 +11,6 @@ import androidx.compose.animation.core.repeatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -31,17 +29,13 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -53,13 +47,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -71,7 +58,6 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.graphics.shapes.Morph
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
@@ -89,6 +75,10 @@ import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.ui.components.GroupedListItem
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.Button
+import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.WelcomeArt
+import com.metrolist.shared.ui.memphis.memphisBackdrop
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.metrolist.shared.ui.navigation.PredictiveNavigationContent
 import com.metrolist.shared.ui.navigation.widthBreakpoint
@@ -181,7 +171,7 @@ private fun OnboardingPageLayout(
     val stepDescription = stringResource(Res.string.onboarding_step_of, content.step, content.stepCount)
 
     Box(
-        modifier.fillMaxSize().clipToBounds().semantics {
+        modifier.fillMaxSize().clipToBounds().memphisBackdrop().semantics {
             paneTitle = content.title
             stateDescription = stepDescription
         },
@@ -199,16 +189,14 @@ private fun OnboardingPageLayout(
                     val pageContent = content
                     val pageWelcome = pageContent.page == OnboardingPage.WELCOME
                     val scrollState = rememberScrollState()
-                    Column(
-                        Modifier.fillMaxSize().background(if (pageWelcome) Color.Transparent else MaterialTheme.colorScheme.surface),
-                    ) {
+                    Column(Modifier.fillMaxSize()) {
                         if (pageWelcome) {
                             Row(
                                 Modifier.fillMaxWidth().padding(start = gutter, end = gutter - 12.dp, top = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
-                                welcomeContent(Modifier.size(24.dp))
+                                welcomeContent(Modifier.size(32.dp))
                                 Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.weight(1f))
                                 IconButton(onClick = { onPausedChange(!paused) }, shapes = IconButtonDefaults.shapes()) {
@@ -397,7 +385,6 @@ private fun OnboardingBottomActions(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun WelcomeBackdrop(
     paused: Boolean,
@@ -406,11 +393,6 @@ private fun WelcomeBackdrop(
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val motionEnabled = !paused && lifecycleState == Lifecycle.State.RESUMED
     val motion = remember { Animatable(0f) }
-    val morph = remember { Morph(MaterialShapes.Cookie7Sided, MaterialShapes.Cookie9Sided) }
-    val path = remember { Path() }
-    val outline = MaterialTheme.colorScheme.outlineVariant
-    val accent = MaterialTheme.colorScheme.primary
-    val surface = MaterialTheme.colorScheme.surface
     LaunchedEffect(motionEnabled, paused) {
         if (motionEnabled) {
             motion.animateTo(0f, tween((9000 * motion.value).toInt(), easing = FastOutSlowInEasing))
@@ -418,26 +400,5 @@ private fun WelcomeBackdrop(
             onFinished()
         }
     }
-    Canvas(Modifier.fillMaxSize()) {
-        val progress = motion.value
-        val diameter = minOf(size.width * 1.15f, size.height * 0.9f)
-        rotate(-24f + progress * 8f, pivot = Offset(size.width * 0.2f, size.height * 0.85f)) {
-            drawOval(
-                outline,
-                topLeft = Offset(-size.width * 0.7f, size.height * (0.43f + progress * 0.04f)),
-                size = Size(size.width * 2.3f, size.height * 1.3f),
-                style = Stroke(1.5.dp.toPx()),
-            )
-        }
-        morph.toPath(progress, path)
-        withTransform({
-            translate(size.width * 0.8f - diameter / 2, -diameter * (0.48f - progress * 0.12f))
-            scale(diameter, diameter, pivot = Offset.Zero)
-            rotate(progress * 45f, pivot = Offset(0.5f, 0.5f))
-        }) {
-            drawPath(path, surface)
-            drawPath(path, accent.copy(alpha = 0.06f))
-            drawPath(path, outline, style = Stroke(1.5.dp.toPx() / diameter))
-        }
-    }
+    WelcomeArt(progress = { motion.value }, modifier = Modifier.fillMaxSize())
 }

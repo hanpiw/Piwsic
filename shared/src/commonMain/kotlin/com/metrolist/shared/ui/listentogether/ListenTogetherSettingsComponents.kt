@@ -21,14 +21,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -46,6 +44,10 @@ import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.ui.components.CollapsingTopAppBar
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.MemphisGroupGap
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.Scaffold
+import com.metrolist.shared.ui.memphis.memphisGroup
 import com.metrolist.shared.ui.utils.segmentedGroupShape
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import org.jetbrains.compose.resources.stringResource
@@ -131,15 +133,14 @@ internal fun SettingsSubScreenGroup(
 ) {
     SettingsSubScreenGroup(title) {
         Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPadding).memphisGroup(),
+            verticalArrangement = Arrangement.spacedBy(MemphisGroupGap),
         ) {
             items.forEachIndexed { index, item ->
                 SettingsSubScreenItemRow(
                     item = item,
                     isFirst = index == 0,
                     isLast = index == items.lastIndex,
-                    horizontalPadding = horizontalPadding,
                 )
             }
         }
@@ -152,7 +153,6 @@ private fun SettingsSubScreenItemRow(
     item: SettingsSubScreenItem,
     isFirst: Boolean,
     isLast: Boolean,
-    horizontalPadding: Dp = 16.dp,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -170,7 +170,6 @@ private fun SettingsSubScreenItemRow(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = horizontalPadding)
                 .clip(shape)
                 .background(backgroundColor)
                 .focusOutline(shape)

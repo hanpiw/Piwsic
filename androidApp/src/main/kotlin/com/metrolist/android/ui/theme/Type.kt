@@ -17,6 +17,8 @@ import com.metrolist.android.utils.AppFontManager
 import com.metrolist.android.utils.QuickFontManager
 import com.metrolist.shared.settings.FontOption
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.memphis.memphisDisplayFont
+import com.metrolist.shared.ui.memphis.withDisplayFont
 import com.metrolist.shared.ui.theme.MetrolistTypography
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -30,29 +32,24 @@ fun getAppTypography(): Typography {
     val font by produceState<FontFamily>(FontFamily.Default, appFont, customFontFile, activeFontId) {
         value = withContext(Dispatchers.IO) { resolveFontFamily(context, appFont, customFontFile, activeFontId) }
     }
-    val typography = MetrolistTypography()
-
-    return remember(typography, font) {
-        Typography(
-            fontFamily = font,
-            displayLarge = typography.displayLarge.copy(fontFamily = font),
-            displayMedium = typography.displayMedium.copy(fontFamily = font),
-            displaySmall = typography.displaySmall.copy(fontFamily = font),
-            headlineLarge = typography.headlineLarge.copy(fontFamily = font),
-            headlineMedium = typography.headlineMedium.copy(fontFamily = font),
-            headlineSmall = typography.headlineSmall.copy(fontFamily = font),
-            titleLarge = typography.titleLarge.copy(fontFamily = font),
-            titleMedium = typography.titleMedium.copy(fontFamily = font),
-            titleSmall = typography.titleSmall.copy(fontFamily = font),
-            bodyLarge = typography.bodyLarge.copy(fontFamily = font),
-            bodyMedium = typography.bodyMedium.copy(fontFamily = font),
-            bodySmall = typography.bodySmall.copy(fontFamily = font),
-            labelLarge = typography.labelLarge.copy(fontFamily = font),
-            labelMedium = typography.labelMedium.copy(fontFamily = font),
-            labelSmall = typography.labelSmall.copy(fontFamily = font),
-        )
-    }
+    val typography = MetrolistTypography(font = font)
+    val displayFont = if (activeFontId(appFont, customFontFile, activeFontId) == QuickFontManager.PIWSIC_ID) memphisDisplayFont() else font
+    return remember(typography, displayFont) { typography.withDisplayFont(displayFont) }
 }
+
+/** The chosen font, or Piwsic's own until one has been chosen. */
+internal fun activeFontId(
+    appFont: FontOption = Settings.shared.appFont,
+    customFontFile: String = Settings.shared.androidCustomFontFile,
+    activeFontId: String = Settings.shared.androidActiveFontId,
+): String =
+    activeFontId.ifEmpty {
+        when {
+            appFont == FontOption.GOOGLE_SANS -> QuickFontManager.GOOGLE_SANS_ID
+            customFontFile.isNotBlank() -> QuickFontManager.CUSTOM_ID
+            else -> QuickFontManager.PIWSIC_ID
+        }
+    }
 
 private fun resolveFontFamily(
     context: Context,

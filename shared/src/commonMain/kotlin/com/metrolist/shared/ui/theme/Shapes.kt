@@ -5,11 +5,11 @@
 
 package com.metrolist.shared.ui.theme
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.memphis.RoundedCornerShape
 
 // Morph-safe so the expressive components that morph between theme shapes cannot reach negative corners.
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

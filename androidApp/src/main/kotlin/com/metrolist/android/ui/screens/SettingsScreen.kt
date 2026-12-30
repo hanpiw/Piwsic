@@ -62,6 +62,7 @@ import com.metrolist.android.ui.screens.settings.PlaybackBenchmarkSettingsScreen
 import com.metrolist.android.ui.screens.settings.StorageSettingsScreen
 import com.metrolist.android.ui.screens.settings.UpdateDetailsScreen
 import com.metrolist.android.ui.screens.settings.UpdatesScreen
+import com.metrolist.android.ui.theme.activeFontId
 import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.update.pendingRelease
 import com.metrolist.android.utils.AppFontManager
@@ -87,6 +88,8 @@ import com.metrolist.shared.generated.resources.app_font_downloading
 import com.metrolist.shared.generated.resources.app_font_import_custom
 import com.metrolist.shared.generated.resources.app_font_installed
 import com.metrolist.shared.generated.resources.app_font_invalid
+import com.metrolist.shared.generated.resources.app_font_piwsic
+import com.metrolist.shared.generated.resources.app_font_piwsic_description
 import com.metrolist.shared.generated.resources.app_font_reset
 import com.metrolist.shared.generated.resources.app_font_reset_confirm
 import com.metrolist.shared.generated.resources.app_font_reset_description
@@ -246,6 +249,20 @@ fun SettingsScreen(
         }
     val fontPrimaryActions =
         listOf(
+            SettingsHostAction(
+                id = "piwsicFont",
+                title = stringResource(Res.string.app_font_piwsic),
+                description =
+                    if (activeFontId() == QuickFontManager.PIWSIC_ID) {
+                        stringResource(Res.string.app_font_active)
+                    } else {
+                        stringResource(Res.string.app_font_piwsic_description)
+                    },
+                onClick = {
+                    SharedPreferences.shared.appFont = FontOption.SYSTEM
+                    SharedPreferences.shared.androidActiveFontId = QuickFontManager.PIWSIC_ID
+                },
+            ),
             SettingsHostAction(
                 id = "resetFont",
                 title = stringResource(Res.string.app_font_reset),
@@ -639,15 +656,6 @@ fun SettingsScreen(
         )
     }
 }
-
-private fun activeFontId(): String =
-    SharedPreferences.shared.androidActiveFontId.ifEmpty {
-        when {
-            SharedPreferences.shared.appFont == FontOption.GOOGLE_SANS -> QuickFontManager.GOOGLE_SANS_ID
-            SharedPreferences.shared.androidCustomFontFile.isNotBlank() -> QuickFontManager.CUSTOM_ID
-            else -> QuickFontManager.SYSTEM_ID
-        }
-    }
 
 internal fun applyPlaybackFloatSetting(
     playerConnection: PlayerConnection?,
