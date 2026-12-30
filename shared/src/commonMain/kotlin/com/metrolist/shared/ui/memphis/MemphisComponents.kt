@@ -270,6 +270,10 @@ fun FilledTonalButton(
     }
 }
 
+/** The narrower paddings of the two halves of a split button. */
+val SplitLeadingPadding = PaddingValues(horizontal = 16.dp)
+val SplitTrailingPadding = PaddingValues(horizontal = 12.dp)
+
 @Composable
 fun OutlinedButton(
     onClick: () -> Unit,

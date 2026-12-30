@@ -115,6 +115,7 @@ import com.metrolist.shared.ui.memphis.Scaffold
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.memphis.TopAppBar
+import com.metrolist.shared.ui.memphis.memphisBorder
 import com.metrolist.shared.ui.navigation.ContentMaxWidth
 import com.metrolist.shared.ui.statistics.StatisticsFormatter
 import com.metrolist.shared.ui.statistics.rememberStatisticsFormatter
@@ -347,6 +348,7 @@ fun AboutArtistContent(
                                             1f
                                         }
                                 }.maskClip(MaterialTheme.shapes.large)
+                                .maskBorder(memphisBorder(), MaterialTheme.shapes.large)
                                 .onGloballyPositioned { item ->
                                     val gallery = galleryCoordinates?.takeIf { it.isAttached }
                                     if (isHero && gallery != null) {

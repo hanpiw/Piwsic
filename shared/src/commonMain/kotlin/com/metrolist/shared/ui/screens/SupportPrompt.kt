@@ -39,6 +39,7 @@ import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.memphisClip
 import org.jetbrains.compose.resources.stringResource
 import kotlin.random.Random
 
@@ -119,7 +120,7 @@ fun SupportPrompt() {
                             ) {
                                 AsyncImage(
                                     url = developer.avatarUrl,
-                                    modifier = Modifier.size(56.dp).clip(shape),
+                                    modifier = Modifier.size(56.dp).memphisClip(shape, raised = false),
                                     shape = shape,
                                 )
                                 Text(

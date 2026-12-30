@@ -17,13 +17,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.innertubex.models.response.AccountsListResponse
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.memphis.Card
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.memphisClip
 
 @Composable
 fun AccountPickerList(
@@ -78,7 +78,7 @@ private fun AccountPickerItem(
             if (account.thumbnailUrl != null) {
                 AsyncImage(
                     url = account.thumbnailUrl,
-                    modifier = Modifier.size(40.dp).clip(CircleShape),
+                    modifier = Modifier.size(40.dp).memphisClip(CircleShape, raised = false),
                     shape = CircleShape,
                 )
             } else {

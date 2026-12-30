@@ -28,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,6 +43,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.DropdownMenuGroup
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
 import com.metrolist.shared.ui.menu.onSecondaryClick
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -134,7 +134,7 @@ fun HistoryEntryRow(
         ) {
             AsyncImage(
                 url = thumbnailUrl ?: "",
-                modifier = Modifier.size(56.dp).clip(ComponentShapes.SmallThumbnailShape),
+                modifier = Modifier.size(56.dp).memphisClip(ComponentShapes.SmallThumbnailShape, raised = false),
             )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {

@@ -55,6 +55,6 @@ Kode lirik mengambang ada di `androidApp/src/main/kotlin/com/metrolist/android/f
 
 Piwsic adalah perangkat lunak bebas berlisensi [GNU GPL v3.0](LICENSE). Siapa pun yang membagikan APK-nya, termasuk versi yang sudah diubah, wajib menyediakan source code yang sesuai dengan lisensi yang sama.
 
-Piwsic adalah versi modifikasi dari [Metrolist](https://github.com/MetrolistGroup/Metrolist), dicabangkan pada 30 Desember 2026 dari commit [`ea563b4`](https://github.com/MetrolistGroup/Metrolist/commit/ea563b4). Hak cipta kode asalnya milik para kontributor Metrolist. Perubahan utama: lirik mengambang, desain Memphis, nama, logo, dan ID aplikasi, serta pembaruan otomatis yang dimatikan. Font Lilita One berlisensi [SIL OFL 1.1](shared/src/commonMain/composeResources/files/licenses/lilita-one/OFL.txt).
+Piwsic adalah versi modifikasi dari [Metrolist](https://github.com/MetrolistGroup/Metrolist), dicabangkan pada 30 Desember 2026 dan terakhir disamakan dengan commit [`e009c9a`](https://github.com/MetrolistGroup/Metrolist/commit/e009c9a). Hak cipta kode asalnya milik para kontributor Metrolist. Perubahan utama: lirik mengambang, desain Memphis, nama, logo, dan ID aplikasi, serta pembaruan otomatis yang dimatikan. Font Lilita One berlisensi [SIL OFL 1.1](shared/src/commonMain/composeResources/files/licenses/lilita-one/OFL.txt).
 
 Piwsic tidak berafiliasi dengan Metrolist, YouTube, YouTube Music, atau Google. Pemutaran memakai API tidak resmi YouTube, bisa berhenti berfungsi sewaktu-waktu, dan bisa melanggar Ketentuan Layanan YouTube.

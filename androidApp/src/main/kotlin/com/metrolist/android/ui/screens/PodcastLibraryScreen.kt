@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -49,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -107,9 +107,13 @@ import com.metrolist.shared.ui.memphis.Card
 import com.metrolist.shared.ui.memphis.CircleShape
 import com.metrolist.shared.ui.memphis.DropdownMenuGroup
 import com.metrolist.shared.ui.memphis.ExtendedFloatingActionButton
+import com.metrolist.shared.ui.memphis.FilledTonalButton
 import com.metrolist.shared.ui.memphis.FilledTonalIconButton
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.SplitLeadingPadding
+import com.metrolist.shared.ui.memphis.SplitTrailingPadding
 import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.menu.BuiltinPlaylistMenuButton
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -490,7 +494,7 @@ private fun PodcastShowRow(
                 model = podcast.thumbnailUrl,
                 contentDescription = podcast.title,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(64.dp).clip(gridCellShape()),
+                modifier = Modifier.size(64.dp).memphisClip(gridCellShape(), raised = false),
             )
             Column(Modifier.weight(1f)) {
                 Text(
@@ -532,7 +536,7 @@ private fun PodcastLibraryChannelRow(
                 model = channel.thumbnail,
                 contentDescription = channel.title,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(64.dp).clip(gridCellShape()),
+                modifier = Modifier.size(64.dp).memphisClip(gridCellShape(), raised = false),
             )
             Text(
                 channel.title,
@@ -571,18 +575,13 @@ private fun DownloadSortHeader(
             Box(Modifier.weight(1f, fill = false)) {
                 SplitButtonLayout(
                     leadingButton = {
-                        SplitButtonDefaults.TonalLeadingButton(
+                        FilledTonalButton(
                             onClick = { expanded = true },
                             modifier =
                                 Modifier
-                                    .tvFocusHighlight(
-                                        RoundedCornerShape(
-                                            topStart = 24.dp,
-                                            bottomStart = 24.dp,
-                                            topEnd = 4.dp,
-                                            bottomEnd = 4.dp,
-                                        ),
-                                    ).menuAnchorSemantics(expanded),
+                                    .tvFocusHighlight(RectangleShape)
+                                    .menuAnchorSemantics(expanded),
+                            contentPadding = SplitLeadingPadding,
                         ) {
                             Text(
                                 text =
@@ -598,28 +597,12 @@ private fun DownloadSortHeader(
                         }
                     },
                     trailingButton = {
-                        SplitButtonDefaults.TrailingButton(
-                            colors = ButtonDefaults.filledTonalButtonColors(),
-                            elevation = ButtonDefaults.filledTonalButtonElevation(),
+                        FilledTonalButton(
                             onClick = onToggleDirection,
                             modifier =
                                 Modifier
-                                    .tvFocusHighlight(
-                                        RoundedCornerShape(
-                                            topStart = 4.dp,
-                                            bottomStart = 4.dp,
-                                            topEnd = 24.dp,
-                                            bottomEnd = 24.dp,
-                                        ),
-                                    ).clip(
-                                        RoundedCornerShape(
-                                            topStart = 4.dp,
-                                            bottomStart = 4.dp,
-                                            topEnd = 24.dp,
-                                            bottomEnd = 24.dp,
-                                        ),
-                                    ),
-                            shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
+                                    .tvFocusHighlight(RectangleShape),
+                            contentPadding = SplitTrailingPadding,
                         ) {
                             Icon(
                                 if (descending) MetrolistIcons.Outlined.KeyboardArrowDown else MetrolistIcons.Outlined.KeyboardArrowUp,

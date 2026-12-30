@@ -2422,7 +2422,7 @@ fun PlayerScreen(
                                                         staticFullscreenArtwork && usesAdaptiveMonochromePlayerControls()
                                                     val topActionContainerColor =
                                                         if (protectTopActionContrast) {
-                                                            MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.8f)
+                                                            MaterialTheme.colorScheme.secondaryContainer
                                                         } else if (usesAdaptiveMonochromePlayerControls()) {
                                                             adaptivePlayerControlContainerColor()
                                                         } else if (Settings.shared.monochromePlayerControls &&
@@ -2432,7 +2432,7 @@ fun PlayerScreen(
                                                         } else if (playerType == PlayerType.CLASSIC) {
                                                             classicPlayerControlContainerColor().copy(alpha = 0.8f)
                                                         } else {
-                                                            playerInactiveControlContainerColor().copy(alpha = 0.8f)
+                                                            playerInactiveControlContainerColor()
                                                         }
                                                     val topActionContentColor =
                                                         if (protectTopActionContrast) {

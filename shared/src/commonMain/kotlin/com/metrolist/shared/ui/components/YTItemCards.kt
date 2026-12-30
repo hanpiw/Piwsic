@@ -620,10 +620,13 @@ fun YTGridItem(
                     (pageArtwork?.modifier(artworkCornerRadius, carouselItemDrawInfo, includePageSource = false) ?: Modifier)
                         .then(imageModifier)
                         .then(
-                            if (pageArtwork == null && (item !is ArtistItem || carouselItemDrawInfo == null)) {
-                                Modifier.memphisClip(shape)
-                            } else {
-                                Modifier.memphisClip(RectangleShape)
+                            when {
+                                // The carousel outlines the part of the artwork it shows.
+                                carouselItemDrawInfo != null -> Modifier
+
+                                pageArtwork == null -> Modifier.memphisClip(shape)
+
+                                else -> Modifier.memphisClip(RectangleShape)
                             },
                         ).background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,

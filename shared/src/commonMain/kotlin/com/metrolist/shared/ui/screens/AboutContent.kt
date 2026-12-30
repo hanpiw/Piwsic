@@ -26,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
@@ -61,6 +60,7 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.icons.MetrolistIconsBrand
 import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.memphisClip
 import org.jetbrains.compose.resources.stringResource as sharedStringResource
 
 @Composable
@@ -360,7 +360,7 @@ fun AuthorInfoSheet(
                 val avatarShape = contributorShape(contributor)
                 AsyncImage(
                     url = contributor.avatarUrl,
-                    modifier = Modifier.size(72.dp).clip(avatarShape),
+                    modifier = Modifier.size(72.dp).memphisClip(avatarShape, raised = false),
                     contentDescription = contributor.name,
                     shape = avatarShape,
                 )

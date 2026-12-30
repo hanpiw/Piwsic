@@ -50,6 +50,7 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
 import com.metrolist.shared.ui.theme.resizeMotion
 import com.metrolist.shared.ui.tv.PointerSelectionContainer
@@ -87,7 +88,7 @@ fun PlaylistHeader(
                 cover = cover ?: playlist?.let(::libraryCover),
                 previewThumbnail = previewThumbnail,
                 fallbackIcon = fallbackIcon,
-                modifier = artworkModifier.clip(RoundedCornerShape(cornerRadius)),
+                modifier = artworkModifier.memphisClip(RoundedCornerShape(cornerRadius)),
             )
         },
         actions = actions,

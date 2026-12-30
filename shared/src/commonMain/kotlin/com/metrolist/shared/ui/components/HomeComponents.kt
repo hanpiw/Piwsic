@@ -39,6 +39,7 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.utils.artistArtworkShape
 import org.jetbrains.compose.resources.stringResource
 
@@ -121,8 +122,9 @@ fun SectionTitle(
                 modifier =
                     Modifier
                         .size(48.dp)
-                        .clip(
+                        .memphisClip(
                             if (isArtistEndpoint) artistArtworkShape(artworkSeed) else RoundedCornerShape(4.dp),
+                            raised = false,
                         ),
                 contentScale = ContentScale.Crop,
             )

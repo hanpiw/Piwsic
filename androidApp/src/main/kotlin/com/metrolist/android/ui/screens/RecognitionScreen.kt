@@ -81,7 +81,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -190,6 +189,7 @@ import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.memphis.ToggleButton
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.navigation.LocalContentObscured
 import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
@@ -641,7 +641,7 @@ private fun RecognitionHistoryRow(
                 modifier =
                     Modifier
                         .size(56.dp)
-                        .clip(ComponentShapes.SmallThumbnailShape)
+                        .memphisClip(ComponentShapes.SmallThumbnailShape, raised = false)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest),
             )
             Spacer(Modifier.width(12.dp))

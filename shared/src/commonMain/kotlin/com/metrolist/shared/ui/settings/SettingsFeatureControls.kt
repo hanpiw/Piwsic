@@ -88,9 +88,10 @@ import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.CircleShape
-import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.memphisBorder
+import com.metrolist.shared.ui.memphis.memphisColorScheme
 import com.metrolist.shared.ui.menu.lyricsProviderName
 import com.metrolist.shared.ui.theme.parseThemeSeedColor
 import com.metrolist.shared.ui.theme.themeColorScheme
@@ -344,10 +345,9 @@ internal fun ThemeModePreview(
     mode: ThemeMode,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(8.dp)
-    val light = Color(0xFFF4F1EC)
-    val dark = Color(0xFF292725)
-    Row(modifier.width(72.dp).height(32.dp).clip(shape)) {
+    val light = memphisColorScheme(darkTheme = false)?.background ?: Color(0xFFF4F1EC)
+    val dark = memphisColorScheme(darkTheme = true)?.background ?: Color(0xFF292725)
+    Row(modifier.width(72.dp).height(32.dp).border(memphisBorder())) {
         when (mode) {
             ThemeMode.AUTO -> {
                 Box(Modifier.weight(1f).fillMaxHeight().background(light))

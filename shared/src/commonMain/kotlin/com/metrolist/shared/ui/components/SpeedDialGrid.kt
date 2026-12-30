@@ -496,7 +496,8 @@ fun SpeedDialGridItem(
             modifier
                 .navigationPopupSource(shape)
                 .graphicsLayer { alpha = if (enabled) 1f else 0.38f }
-                .memphisClip(artworkShape)
+                .memphisClip(shape)
+                .background(MaterialTheme.colorScheme.secondaryContainer)
                 .focusedItemBorder(shape)
                 .onPreviewKeyEvent { event ->
                     if (enabled && event.type == KeyEventType.KeyDown &&

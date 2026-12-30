@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -104,7 +103,6 @@ fun CollectionFilterBar(
                 enabled = !reorderMode,
                 directionEnabled = !reorderMode && effectiveSort?.allowsReordering() != true,
                 menuDescription = text.sortOptions,
-                trailingContainerHeight = SplitButtonDefaults.SmallContainerHeight,
             )
             if (canReorder) {
                 ReorderToggleButton(

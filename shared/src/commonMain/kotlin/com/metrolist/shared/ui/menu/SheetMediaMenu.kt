@@ -53,6 +53,7 @@ import com.metrolist.shared.ui.memphis.FilledIconButton
 import com.metrolist.shared.ui.memphis.FilledTonalIconButton
 import com.metrolist.shared.ui.memphis.FilledTonalIconToggleButton
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.artistArtworkShape
 import org.jetbrains.compose.resources.stringResource
@@ -154,7 +155,7 @@ fun ExpressiveMediaMenuHeader(
                 modifier =
                     Modifier
                         .squareArtworkSlot(if (artistId != null) 80.dp else 64.dp, thumbnailAspectRatio)
-                        .clip(if (artistId != null) artistArtworkShape(artistId) else RoundedCornerShape(8.dp)),
+                        .memphisClip(if (artistId != null) artistArtworkShape(artistId) else RoundedCornerShape(8.dp), raised = false),
                 contentScale = ContentScale.Crop,
             )
         } else if (fallbackIcon != null) {

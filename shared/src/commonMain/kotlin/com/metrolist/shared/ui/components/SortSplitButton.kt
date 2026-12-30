@@ -18,18 +18,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.playlist_direction_ascending
@@ -38,14 +36,12 @@ import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.CircleShape
 import com.metrolist.shared.ui.memphis.FilledTonalButton
-import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.SplitLeadingPadding
+import com.metrolist.shared.ui.memphis.SplitTrailingPadding
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
-
-private val LeadingShape = RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp, topEnd = 4.dp, bottomEnd = 4.dp)
-private val TrailingShape = RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 24.dp, bottomEnd = 24.dp)
 
 /** Sort picker: the label opens a menu of [options], the arrow flips [direction]. */
 @Composable
@@ -60,7 +56,6 @@ internal fun <T> SortSplitButton(
     enabled: Boolean = true,
     directionEnabled: Boolean = enabled,
     menuDescription: String? = null,
-    trailingContainerHeight: Dp = SplitButtonDefaults.MediumContainerHeight,
     takesFocus: Boolean = false,
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -78,7 +73,7 @@ internal fun <T> SortSplitButton(
     Box(modifier.trackPressPosition { menuOffset = it.round() }) {
         SplitButtonLayout(
             leadingButton = {
-                SplitButtonDefaults.TonalLeadingButton(
+                FilledTonalButton(
                     onClick = {
                         takeFocus(leadingFocusRequester)
                         expanded = true
@@ -87,7 +82,7 @@ internal fun <T> SortSplitButton(
                     modifier =
                         Modifier
                             .focusRequester(leadingFocusRequester)
-                            .tvFocusHighlight(LeadingShape)
+                            .tvFocusHighlight(RectangleShape)
                             .menuAnchorSemantics(expanded)
                             .then(
                                 if (menuDescription != null) {
@@ -96,6 +91,7 @@ internal fun <T> SortSplitButton(
                                     Modifier
                                 },
                             ),
+                    contentPadding = SplitLeadingPadding,
                 ) {
                     Text(
                         text = selectedOption?.let { optionLabel(it) }.orEmpty(),
@@ -106,9 +102,7 @@ internal fun <T> SortSplitButton(
                 }
             },
             trailingButton = {
-                SplitButtonDefaults.TrailingButton(
-                    colors = ButtonDefaults.filledTonalButtonColors(),
-                    elevation = ButtonDefaults.filledTonalButtonElevation(),
+                FilledTonalButton(
                     onClick = {
                         takeFocus(trailingFocusRequester)
                         onDirectionChange(if (ascending) SortDirection.DESCENDING else SortDirection.ASCENDING)
@@ -117,9 +111,8 @@ internal fun <T> SortSplitButton(
                     modifier =
                         Modifier
                             .focusRequester(trailingFocusRequester)
-                            .tvFocusHighlight(TrailingShape)
-                            .clip(TrailingShape),
-                    shapes = SplitButtonDefaults.trailingButtonShapesFor(trailingContainerHeight),
+                            .tvFocusHighlight(RectangleShape),
+                    contentPadding = SplitTrailingPadding,
                 ) {
                     val rotation by animateFloatAsState(
                         targetValue = if (ascending) 180f else 0f,

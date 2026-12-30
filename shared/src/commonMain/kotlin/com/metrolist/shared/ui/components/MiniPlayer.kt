@@ -91,6 +91,7 @@ import com.metrolist.shared.ui.design.expressive.components.ExpressiveMiniPlayer
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.theme.dimmed
 import com.metrolist.shared.ui.theme.spatialMotion
 import kotlinx.coroutines.Job
@@ -401,7 +402,7 @@ fun MiniPlayer(
                     AsyncImage(
                         url = song.previewThumbnailUrl,
                         contentDescription = null,
-                        modifier = Modifier.size(44.dp).clip(RoundedCornerShape(4.dp)),
+                        modifier = Modifier.size(44.dp).memphisClip(RoundedCornerShape(4.dp), raised = false),
                         contentScale = ContentScale.Crop,
                     )
 

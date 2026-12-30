@@ -152,8 +152,7 @@ internal fun playerInactiveControlContainerColor(): Color {
             Color.Black.copy(alpha = 0.14f)
         }
     }
-    val darkTheme = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    return MaterialTheme.colorScheme.secondaryContainer.copy(alpha = if (darkTheme) 0.5f else 1f)
+    return MaterialTheme.colorScheme.secondaryContainer
 }
 
 internal fun usesSolidMonochromePlayerControls(): Boolean =
@@ -464,14 +463,7 @@ fun PlayerPrimaryControls(
                 interactionSource = prevInteractionSource,
                 colors =
                     ButtonDefaults.filledTonalButtonColors(
-                        containerColor =
-                            if (usesSolidMonochromePlayerControls() ||
-                                usesAdaptiveMonochromePlayerControls()
-                            ) {
-                                sideButtonContainerColor
-                            } else {
-                                sideButtonContainerColor.copy(alpha = 0.8f)
-                            },
+                        containerColor = sideButtonContainerColor,
                         contentColor = sideButtonContentColor,
                     ),
                 contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),
@@ -560,14 +552,7 @@ fun PlayerPrimaryControls(
                 interactionSource = nextInteractionSource,
                 colors =
                     ButtonDefaults.filledTonalButtonColors(
-                        containerColor =
-                            if (usesSolidMonochromePlayerControls() ||
-                                usesAdaptiveMonochromePlayerControls()
-                            ) {
-                                sideButtonContainerColor
-                            } else {
-                                sideButtonContainerColor.copy(alpha = 0.85f)
-                            },
+                        containerColor = sideButtonContainerColor,
                         contentColor = sideButtonContentColor,
                     ),
                 contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),

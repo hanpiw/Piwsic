@@ -163,6 +163,7 @@ import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Scaffold
 import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.memphis.TopAppBar
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.menu.mixingMenuActions
 import com.metrolist.shared.ui.mixing.TransitionEditorTarget
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -1226,7 +1227,7 @@ fun PlaylistScreen(
                                     modifier =
                                         Modifier
                                             .size(72.dp)
-                                            .clip(RoundedCornerShape(12.dp)),
+                                            .memphisClip(RoundedCornerShape(12.dp), raised = false),
                                 )
                             } else {
                                 Image(

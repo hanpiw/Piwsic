@@ -187,6 +187,7 @@ import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.memphis.TopAppBar
 import com.metrolist.shared.ui.memphis.memphisBackdrop
+import com.metrolist.shared.ui.memphis.memphisBorder
 import com.metrolist.shared.ui.menu.artworkMenuActions
 import com.metrolist.shared.ui.menu.onSecondaryClick
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
@@ -1761,7 +1762,7 @@ private fun ArtistSectionContent(
                     onLongClick = { onItemLongClick(item) },
                     fillWidth = true,
                     squareArtwork = true,
-                    artworkModifier = Modifier.maskClip(carouselArtworkShape(item)),
+                    artworkModifier = Modifier.maskClip(carouselArtworkShape(item)).maskBorder(memphisBorder(), carouselArtworkShape(item)),
                     carouselItemDrawInfo = carouselItemDrawInfo,
                     isCurrent = item.id == currentSongId,
                     isPlaying = isPlaying && item.id == currentSongId,
@@ -1868,7 +1869,11 @@ private fun ArtistSectionContent(
                         imageSize = imageSize,
                         fillWidth = true,
                         squareArtwork = true,
-                        artworkModifier = Modifier.maskClip(carouselArtworkShape(item)),
+                        artworkModifier =
+                            Modifier
+                                .maskClip(
+                                    carouselArtworkShape(item),
+                                ).maskBorder(memphisBorder(), carouselArtworkShape(item)),
                         carouselItemDrawInfo = carouselItemDrawInfo,
                         contentPadding = 0.dp,
                         isCurrent = item is SongItem && item.id == currentSongId,

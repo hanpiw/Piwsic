@@ -65,6 +65,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.memphis.Button
 import com.metrolist.shared.ui.memphis.CircleShape
 import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.ui.tv.RequestTvFocus
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -306,7 +307,7 @@ fun PlaylistChooserContent(
                                     modifier =
                                         contentModifier
                                             .size(40.dp)
-                                            .clip(ComponentShapes.SmallThumbnailShape),
+                                            .memphisClip(ComponentShapes.SmallThumbnailShape, raised = false),
                                 )
                             },
                             title = { Text(playlist.title, modifier = contentModifier) },

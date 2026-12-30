@@ -119,6 +119,7 @@ import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Scaffold
 import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.memphis.TopAppBar
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.menu.CursorDropdownMenu
 import com.metrolist.shared.ui.menu.contextMenuAnchor
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
@@ -513,7 +514,7 @@ private fun PodcastArtwork(
         url = page.podcast.thumbnail,
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = modifier.clip(RoundedCornerShape(16.dp)),
+        modifier = modifier.memphisClip(RoundedCornerShape(16.dp), raised = false),
     )
 }
 
@@ -586,7 +587,7 @@ private fun EpisodeRow(
                         url = episode.thumbnail,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(64.dp).clip(gridCellShape()),
+                        modifier = Modifier.size(64.dp).memphisClip(gridCellShape(), raised = false),
                     )
                 }
                 Text(

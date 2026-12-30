@@ -116,6 +116,7 @@ import com.metrolist.shared.ui.components.rememberItemPlayback
 import com.metrolist.shared.ui.memphis.HomeBanner
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.TextButton
+import com.metrolist.shared.ui.memphis.memphisBorder
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.metrolist.shared.ui.navigation.ContentMaxWidth
 import com.metrolist.shared.ui.navigation.prefersHorizontalShelves
@@ -815,7 +816,7 @@ private fun HomeCarouselShelf(
                 currentSongId,
                 isPlaying,
                 carouselItemDrawInfo,
-                Modifier.maskClip(carouselArtworkShape(item)),
+                Modifier.maskClip(carouselArtworkShape(item)).maskBorder(memphisBorder(), carouselArtworkShape(item)),
                 Modifier.tvCarouselItem(state, index, carouselItemDrawInfo),
             )
         }

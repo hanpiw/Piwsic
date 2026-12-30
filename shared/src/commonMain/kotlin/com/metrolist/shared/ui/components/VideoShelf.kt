@@ -29,6 +29,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.memphisBorder
 import com.metrolist.shared.ui.tv.tvCarouselItem
 import com.metrolist.shared.ui.utils.carouselScroll
 import com.metrolist.shared.ui.utils.rememberGalleryFlingBehavior
@@ -88,7 +89,11 @@ fun VideoShelf(
                 onArtistClick = onArtistClick.takeIf { enabled },
                 fillWidth = true,
                 artworkAspectRatio = 16f / 9f,
-                artworkModifier = Modifier.maskClip(RoundedCornerShape(CarouselItemCornerRadius)),
+                artworkModifier =
+                    Modifier
+                        .maskClip(
+                            RoundedCornerShape(CarouselItemCornerRadius),
+                        ).maskBorder(memphisBorder(), RoundedCornerShape(CarouselItemCornerRadius)),
                 carouselItemDrawInfo = carouselItemDrawInfo,
                 isCurrent = playback.isCurrent,
                 isPlaying = playback.isPlaying,

@@ -17,7 +17,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,8 +38,10 @@ import com.metrolist.shared.generated.resources.devtools_playback_log_count
 import com.metrolist.shared.generated.resources.devtools_playback_log_title
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.memphis.FilledTonalButton
 import com.metrolist.shared.ui.memphis.FilledTonalIconButton
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.SplitTrailingPadding
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
@@ -100,24 +101,24 @@ fun PlaybackEventLogSection(
             if (onExport != null) {
                 SplitButtonLayout(
                     leadingButton = {
-                        SplitButtonDefaults.TonalLeadingButton(onClick = onExport, enabled = events.isNotEmpty()) {
+                        FilledTonalButton(onClick = onExport, enabled = events.isNotEmpty()) {
                             Icon(MetrolistIcons.Default.Share, null, Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(Res.string.share))
                         }
                     },
                     trailingButton = {
-                        SplitButtonDefaults.TrailingButton(
+                        FilledTonalButton(
                             onClick = onCopy,
                             enabled = events.isNotEmpty(),
-                            shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
+                            contentPadding = SplitTrailingPadding,
                         ) {
                             Icon(MetrolistIcons.Default.ContentCopy, null, Modifier.size(20.dp))
                         }
                     },
                 )
             } else {
-                SplitButtonDefaults.TonalLeadingButton(onClick = onCopy, enabled = events.isNotEmpty()) {
+                FilledTonalButton(onClick = onCopy, enabled = events.isNotEmpty()) {
                     Icon(MetrolistIcons.Default.ContentCopy, null, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.copy))

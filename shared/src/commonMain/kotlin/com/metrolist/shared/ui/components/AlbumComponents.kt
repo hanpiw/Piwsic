@@ -35,6 +35,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.albumTotalDuration
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
+import com.metrolist.shared.ui.memphis.memphisBox
 import com.metrolist.shared.ui.menu.artistLinksText
 import com.metrolist.shared.ui.navigation.AlbumArtworkRole
 import com.metrolist.shared.ui.navigation.AlbumArtworkSource
@@ -117,7 +118,11 @@ private fun AlbumHeaderArtwork(
     AsyncImage(
         url = album.thumbnail ?: "",
         previewUrl = CollectionPreviews.album(album.id)?.thumbnail ?: album.thumbnail,
-        modifier = Modifier.albumArtworkTransition(album.id, AlbumArtworkRole.Header, cornerRadius).then(modifier),
+        modifier =
+            Modifier
+                .memphisBox(MaterialTheme.colorScheme.surface)
+                .albumArtworkTransition(album.id, AlbumArtworkRole.Header, cornerRadius)
+                .then(modifier),
         contentScale = ContentScale.Crop,
     )
 }

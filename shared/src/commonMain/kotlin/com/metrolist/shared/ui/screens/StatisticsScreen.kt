@@ -165,6 +165,7 @@ import com.metrolist.shared.ui.memphis.FilledTonalButton
 import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.ToggleButton
+import com.metrolist.shared.ui.memphis.memphisBorder
 import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.menu.artworkMenuActions
 import com.metrolist.shared.ui.navigation.NavigationBackHandler
@@ -1095,7 +1096,13 @@ private fun StatisticsCarousel(
                             onItemClick(item)
                         }, onLongClick = onItemMenu?.let { { it(item) } }),
                 ) {
-                    Box(Modifier.fillMaxWidth().aspectRatio(1f).maskClip(shape)) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(1f)
+                            .maskClip(shape)
+                            .maskBorder(memphisBorder(), shape),
+                    ) {
                         AsyncImage(item.thumbnailUrl, Modifier.fillMaxSize())
                     }
                     Column(Modifier.carouselCaption(carouselItemDrawInfo).tvCaptionInset()) {

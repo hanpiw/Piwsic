@@ -79,7 +79,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
@@ -252,6 +251,7 @@ import com.metrolist.shared.ui.memphis.Scaffold
 import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.memphis.TopAppBar
 import com.metrolist.shared.ui.memphis.memphisBackdrop
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.menu.ContentUndoHintsSnackbar
 import com.metrolist.shared.ui.menu.HiddenHomeItemsSnackbar
 import com.metrolist.shared.ui.menu.settingsPage
@@ -1045,7 +1045,7 @@ fun MobileApp(
                                             if (authManager.isLoggedIn && authManager.accountThumbnail.isNotBlank()) {
                                                 AsyncImage(
                                                     url = authManager.accountThumbnail,
-                                                    modifier = Modifier.size(32.dp).clip(CircleShape),
+                                                    modifier = Modifier.size(32.dp).memphisClip(CircleShape, raised = false),
                                                     contentDescription = stringResource(Res.string.account),
                                                 )
                                             } else {

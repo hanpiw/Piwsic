@@ -42,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -103,6 +102,7 @@ import com.metrolist.shared.ui.memphis.RoundedCornerShape
 import com.metrolist.shared.ui.memphis.Surface
 import com.metrolist.shared.ui.memphis.TextButton
 import com.metrolist.shared.ui.memphis.ToggleButton
+import com.metrolist.shared.ui.memphis.memphisClip
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import com.metrolist.shared.utils.Logger
 import kotlinx.coroutines.CancellationException
@@ -596,7 +596,7 @@ private fun SongRow(
         AsyncImage(
             url = song.previewThumbnailUrl,
             // The app theme overrides Material's 4 dp extraSmall with 16 dp.
-            modifier = Modifier.size(48.dp).clip(ShapeDefaults.ExtraSmall).background(colors.surfaceContainerHigh),
+            modifier = Modifier.size(48.dp).memphisClip(ShapeDefaults.ExtraSmall, raised = false).background(colors.surfaceContainerHigh),
         )
         Column(Modifier.weight(1f)) {
             Text(song.title, style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 1, overflow = TextOverflow.Ellipsis)
